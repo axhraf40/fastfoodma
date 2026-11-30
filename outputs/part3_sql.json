@@ -1,0 +1,283 @@
+{
+  "total_events": 50000,
+  "ca_par_ville_df": [
+    {
+      "city": "Casablanca",
+      "ca_mad": 936861.96,
+      "nb_livrees": 6340,
+      "panier_moyen": 147.77
+    },
+    {
+      "city": "Rabat",
+      "ca_mad": 523687.27,
+      "nb_livrees": 3525,
+      "panier_moyen": 148.56
+    },
+    {
+      "city": "Marrakech",
+      "ca_mad": 440642.82,
+      "nb_livrees": 2982,
+      "panier_moyen": 147.77
+    },
+    {
+      "city": "Tanger",
+      "ca_mad": 399419.09,
+      "nb_livrees": 2737,
+      "panier_moyen": 145.93
+    }
+  ],
+  "ca_par_ville_sql": [
+    {
+      "city": "Casablanca",
+      "ca_mad": 936861.96,
+      "nb_livrees": 6340,
+      "panier_moyen": 147.77
+    },
+    {
+      "city": "Rabat",
+      "ca_mad": 523687.27,
+      "nb_livrees": 3525,
+      "panier_moyen": 148.56
+    },
+    {
+      "city": "Marrakech",
+      "ca_mad": 440642.82,
+      "nb_livrees": 2982,
+      "panier_moyen": 147.77
+    },
+    {
+      "city": "Tanger",
+      "ca_mad": 399419.09,
+      "nb_livrees": 2737,
+      "panier_moyen": 145.93
+    }
+  ],
+  "df_equals_sql": true,
+  "ca_categorie_ville": [
+    {
+      "city": "Casablanca",
+      "category": "burger",
+      "ca_mad": 230306.2,
+      "nb": 1554
+    },
+    {
+      "city": "Casablanca",
+      "category": "marocain",
+      "ca_mad": 162419.65,
+      "nb": 1092
+    },
+    {
+      "city": "Casablanca",
+      "category": "healthy",
+      "ca_mad": 153653.03,
+      "nb": 1043
+    },
+    {
+      "city": "Casablanca",
+      "category": "tacos",
+      "ca_mad": 150162.66,
+      "nb": 1015
+    },
+    {
+      "city": "Casablanca",
+      "category": "poulet",
+      "ca_mad": 71422.46,
+      "nb": 485
+    },
+    {
+      "city": "Casablanca",
+      "category": "libanais",
+      "ca_mad": 63297.93,
+      "nb": 434
+    },
+    {
+      "city": "Casablanca",
+      "category": "sushi",
+      "ca_mad": 59487.03,
+      "nb": 409
+    },
+    {
+      "city": "Casablanca",
+      "category": "pizza",
+      "ca_mad": 46113.0,
+      "nb": 308
+    },
+    {
+      "city": "Marrakech",
+      "category": "marocain",
+      "ca_mad": 114114.13,
+      "nb": 753
+    },
+    {
+      "city": "Marrakech",
+      "category": "poulet",
+      "ca_mad": 104168.1,
+      "nb": 716
+    },
+    {
+      "city": "Marrakech",
+      "category": "libanais",
+      "ca_mad": 75856.73,
+      "nb": 510
+    },
+    {
+      "city": "Marrakech",
+      "category": "burger",
+      "ca_mad": 68003.76,
+      "nb": 462
+    },
+    {
+      "city": "Marrakech",
+      "category": "healthy",
+      "ca_mad": 32673.91,
+      "nb": 230
+    },
+    {
+      "city": "Marrakech",
+      "category": "pizza",
+      "ca_mad": 28023.21,
+      "nb": 197
+    },
+    {
+      "city": "Marrakech",
+      "category": "tacos",
+      "ca_mad": 12026.36,
+      "nb": 76
+    },
+    {
+      "city": "Marrakech",
+      "category": "sushi",
+      "ca_mad": 5776.62,
+      "nb": 38
+    },
+    {
+      "city": "Rabat",
+      "category": "poulet",
+      "ca_mad": 118965.87,
+      "nb": 787
+    },
+    {
+      "city": "Rabat",
+      "category": "burger",
+      "ca_mad": 88371.88,
+      "nb": 601
+    },
+    {
+      "city": "Rabat",
+      "category": "sushi",
+      "ca_mad": 61722.99,
+      "nb": 415
+    },
+    {
+      "city": "Rabat",
+      "category": "marocain",
+      "ca_mad": 59419.06,
+      "nb": 404
+    },
+    {
+      "city": "Rabat",
+      "category": "tacos",
+      "ca_mad": 57160.84,
+      "nb": 378
+    },
+    {
+      "city": "Rabat",
+      "category": "healthy",
+      "ca_mad": 54432.94,
+      "nb": 370
+    },
+    {
+      "city": "Rabat",
+      "category": "libanais",
+      "ca_mad": 52376.16,
+      "nb": 357
+    },
+    {
+      "city": "Rabat",
+      "category": "pizza",
+      "ca_mad": 31237.53,
+      "nb": 213
+    },
+    {
+      "city": "Tanger",
+      "category": "sushi",
+      "ca_mad": 111979.27,
+      "nb": 753
+    },
+    {
+      "city": "Tanger",
+      "category": "burger",
+      "ca_mad": 58802.68,
+      "nb": 417
+    },
+    {
+      "city": "Tanger",
+      "category": "pizza",
+      "ca_mad": 58541.78,
+      "nb": 413
+    },
+    {
+      "city": "Tanger",
+      "category": "tacos",
+      "ca_mad": 44222.25,
+      "nb": 304
+    },
+    {
+      "city": "Tanger",
+      "category": "poulet",
+      "ca_mad": 36619.67,
+      "nb": 250
+    },
+    {
+      "city": "Tanger",
+      "category": "healthy",
+      "ca_mad": 31716.93,
+      "nb": 215
+    },
+    {
+      "city": "Tanger",
+      "category": "libanais",
+      "ca_mad": 31046.38,
+      "nb": 206
+    },
+    {
+      "city": "Tanger",
+      "category": "marocain",
+      "ca_mad": 26490.13,
+      "nb": 179
+    }
+  ],
+  "explain_join_broadcast": "== Parsed Logical Plan ==\n'Sort ['city ASC NULLS FIRST, 'ca_mad DESC NULLS LAST], true\n+- Aggregate [city#3, category#23], [city#3, category#23, round(sum(amount_mad#5), 2) AS ca_mad#194, count(1) AS nb#196L]\n   +- Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, category#23, restaurant_name#164]\n      +- Join Inner, (restaurant_id#1 = restaurant_id#20)\n         :- Filter (status#4 = DELIVERED)\n         :  +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json\n         +- Project [restaurant_id#20, category#23, name#21 AS restaurant_name#164]\n            +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json\n\n== Analyzed Logical Plan ==\ncity: string, category: string, ca_mad: double, nb: bigint\nSort [city#3 ASC NULLS FIRST, ca_mad#194 DESC NULLS LAST], true\n+- Aggregate [city#3, category#23], [city#3, category#23, round(sum(amount_mad#5), 2) AS ca_mad#194, count(1) AS nb#196L]\n   +- Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, category#23, restaurant_name#164]\n      +- Join Inner, (restaurant_id#1 = restaurant_id#20)\n         :- Filter (status#4 = DELIVERED)\n         :  +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json\n         +- Project [restaurant_id#20, category#23, name#21 AS restaurant_name#164]\n            +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json\n\n== Optimized Logical Plan ==\nSort [city#3 ASC NULLS FIRST, ca_mad#194 DESC NULLS LAST], true\n+- Aggregate [city#3, category#23], [city#3, category#23, round(sum(amount_mad#5), 2) AS ca_mad#194, count(1) AS nb#196L]\n   +- Project [city#3, amount_mad#5, category#23]\n      +- Join Inner, (restaurant_id#1 = restaurant_id#20)\n         :- Project [restaurant_id#1, city#3, amount_mad#5]\n         :  +- Filter ((isnotnull(status#4) AND (status#4 = DELIVERED)) AND isnotnull(restaurant_id#1))\n         :     +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json\n         +- Project [restaurant_id#20, category#23]\n            +- Filter isnotnull(restaurant_id#20)\n               +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json\n\n== Physical Plan ==\nAdaptiveSparkPlan isFinalPlan=false\n+- Sort [city#3 ASC NULLS FIRST, ca_mad#194 DESC NULLS LAST], true, 0\n   +- Exchange rangepartitioning(city#3 ASC NULLS FIRST, ca_mad#194 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=637]\n      +- HashAggregate(keys=[city#3, category#23], functions=[sum(amount_mad#5), count(1)], output=[city#3, category#23, ca_mad#194, nb#196L])\n         +- Exchange hashpartitioning(city#3, category#23, 8), ENSURE_REQUIREMENTS, [plan_id=634]\n            +- HashAggregate(keys=[city#3, category#23], functions=[partial_sum(amount_mad#5), partial_count(1)], output=[city#3, category#23, sum#203, count#204L])\n               +- Project [city#3, amount_mad#5, category#23]\n                  +- BroadcastHashJoin [restaurant_id#1], [restaurant_id#20], Inner, BuildRight, false\n                     :- Project [restaurant_id#1, city#3, amount_mad#5]\n                     :  +- Filter ((isnotnull(status#4) AND (status#4 = DELIVERED)) AND isnotnull(restaurant_id#1))\n                     :     +- FileScan json [restaurant_id#1,city#3,status#4,amount_mad#5] Batched: false, DataFilters: [isnotnull(status#4), (status#4 = DELIVERED), isnotnull(restaurant_id#1)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), EqualTo(status,DELIVERED), IsNotNull(restaurant_id)], ReadSchema: struct<restaurant_id:string,city:string,status:string,amount_mad:double>\n                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=629]\n                        +- Filter isnotnull(restaurant_id#20)\n                           +- FileScan json [restaurant_id#20,category#23] Batched: false, DataFilters: [isnotnull(restaurant_id#20)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/referentiel/restaurants.json], PartitionFilters: [], PushedFilters: [IsNotNull(restaurant_id)], ReadSchema: struct<restaurant_id:string,category:string>\n\n",
+  "explain_join_sortmerge": "== Physical Plan ==\nAdaptiveSparkPlan (15)\n+- HashAggregate (14)\n   +- Exchange (13)\n      +- HashAggregate (12)\n         +- Project (11)\n            +- SortMergeJoin Inner (10)\n               :- Sort (5)\n               :  +- Exchange (4)\n               :     +- Project (3)\n               :        +- Filter (2)\n               :           +- Scan json  (1)\n               +- Sort (9)\n                  +- Exchange (8)\n                     +- Filter (7)\n                        +- Scan json  (6)\n\n\n(1) Scan json \nOutput [4]: [restaurant_id#1, city#3, status#4, amount_mad#5]\nBatched: false\nLocation: InMemoryFileIndex [s3a://lake/bronze/history/orders_history.jsonl]\nPushedFilters: [IsNotNull(status), EqualTo(status,DELIVERED), IsNotNull(restaurant_id)]\nReadSchema: struct<restaurant_id:string,city:string,status:string,amount_mad:double>\n\n(2) Filter\nInput [4]: [restaurant_id#1, city#3, status#4, amount_mad#5]\nCondition : ((isnotnull(status#4) AND (status#4 = DELIVERED)) AND isnotnull(restaurant_id#1))\n\n(3) Project\nOutput [3]: [restaurant_id#1, city#3, amount_mad#5]\nInput [4]: [restaurant_id#1, city#3, status#4, amount_mad#5]\n\n(4) Exchange\nInput [3]: [restaurant_id#1, city#3, amount_mad#5]\nArguments: hashpartitioning(restaurant_id#1, 8), ENSURE_REQUIREMENTS, [plan_id=675]\n\n(5) Sort\nInput [3]: [restaurant_id#1, city#3, amount_mad#5]\nArguments: [restaurant_id#1 ASC NULLS FIRST], false, 0\n\n(6) Scan json \nOutput [2]: [restaurant_id#20, category#23]\nBatched: false\nLocation: InMemoryFileIndex [s3a://lake/bronze/referentiel/restaurants.json]\nPushedFilters: [IsNotNull(restaurant_id)]\nReadSchema: struct<restaurant_id:string,category:string>\n\n(7) Filter\nInput [2]: [restaurant_id#20, category#23]\nCondition : isnotnull(restaurant_id#20)\n\n(8) Exchange\nInput [2]: [restaurant_id#20, category#23]\nArguments: hashpartitioning(restaurant_id#20, 8), ENSURE_REQUIREMENTS, [plan_id=676]\n\n(9) Sort\nInput [2]: [restaurant_id#20, category#23]\nArguments: [restaurant_id#20 ASC NULLS FIRST], false, 0\n\n(10) SortMergeJoin\nLeft keys [1]: [restaurant_id#1]\nRight keys [1]: [restaurant_id#20]\nJoin type: Inner\nJoin condition: None\n\n(11) Project\nOutput [3]: [city#3, amount_mad#5, category#23]\nInput [5]: [restaurant_id#1, city#3, amount_mad#5, restaurant_id#20, category#23]\n\n(12) HashAggregate\nInput [3]: [city#3, amount_mad#5, category#23]\nKeys [2]: [city#3, category#23]\nFunctions [1]: [partial_sum(amount_mad#5)]\nAggregate Attributes [1]: [sum#269]\nResults [3]: [city#3, category#23, sum#270]\n\n(13) Exchange\nInput [3]: [city#3, category#23, sum#270]\nArguments: hashpartitioning(city#3, category#23, 8), ENSURE_REQUIREMENTS, [plan_id=683]\n\n(14) HashAggregate\nInput [3]: [city#3, category#23, sum#270]\nKeys [2]: [city#3, category#23]\nFunctions [1]: [sum(amount_mad#5)]\nAggregate Attributes [1]: [sum(amount_mad#5)#264]\nResults [3]: [city#3, category#23, sum(amount_mad#5)#264 AS sum(amount_mad)#265]\n\n(15) AdaptiveSparkPlan\nOutput [3]: [city#3, category#23, sum(amount_mad)#265]\nArguments: isFinalPlan=false\n\n\n",
+  "udf_vs_native_same_result": true,
+  "distance_band_counts_x8": [
+    {
+      "band": "court",
+      "count": 76160
+    },
+    {
+      "band": "long",
+      "count": 77216
+    },
+    {
+      "band": "moyen",
+      "count": 246624
+    }
+  ],
+  "explain_udf": "== Physical Plan ==\n*(1) Project [order_id#0, pythonUDF0#447 AS band#433]\n+- BatchEvalPython [distance_band(distance_km#7)#432], [pythonUDF0#447]\n   +- FileScan json [order_id#0,distance_km#7] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,distance_km:double>\n\n\n",
+  "explain_native": "== Physical Plan ==\n*(1) Project [order_id#0, CASE WHEN (distance_km#7 < 2.0) THEN court WHEN (distance_km#7 <= 5.0) THEN moyen WHEN isnotnull(distance_km#7) THEN long END AS band#448]\n+- FileScan json [order_id#0,distance_km#7] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,distance_km:double>\n\n\n",
+  "silver_rows": 49094,
+  "duplicates_removed": 906,
+  "timings_s": {
+    "df_count_total": 37.281,
+    "df_ca_par_ville": 22.818,
+    "sql_ca_par_ville": 3.85,
+    "df_join_ca_categorie_ville": 6.576,
+    "df_join_sortmerge": 3.696,
+    "df_join_broadcast": 3.713,
+    "udf_python_distance_band": 12.303,
+    "native_when_distance_band": 12.303,
+    "write_silver_parquet": 37.467
+  },
+  "app_id": "app-20261128105217-0006"
+}

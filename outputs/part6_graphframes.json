@@ -1,0 +1,1646 @@
+{
+  "qualite": {
+    "evenements": 138273,
+    "customer_null": 0,
+    "restaurant_null": 0,
+    "courier_null_apres_prise_en_charge": 0,
+    "restaurants_hors_referentiel": 0
+  },
+  "nb_commandes": 52266,
+  "aretes_orphelines": 0,
+  "nb_sommets": 71047,
+  "nb_aretes": 148747,
+  "sommets_par_type": {
+    "restaurant": 200,
+    "courier": 78,
+    "customer": 18503,
+    "order": 52266
+  },
+  "aretes_par_type": {
+    "HANDLED_BY": 44215,
+    "FROM_RESTAURANT": 52266,
+    "PLACED": 52266
+  },
+  "top_restaurants": [
+    {
+      "id": "restaurant:R-001",
+      "degree": 2792,
+      "inDegree": 2792,
+      "outDegree": 0,
+      "type": "restaurant",
+      "label": "R-001",
+      "city": "Casablanca",
+      "category": "burger"
+    },
+    {
+      "id": "restaurant:R-081",
+      "degree": 1873,
+      "inDegree": 1873,
+      "outDegree": 0,
+      "type": "restaurant",
+      "label": "R-081",
+      "city": "Rabat",
+      "category": "poulet"
+    },
+    {
+      "id": "restaurant:R-126",
+      "degree": 1748,
+      "inDegree": 1748,
+      "outDegree": 0,
+      "type": "restaurant",
+      "label": "R-126",
+      "city": "Marrakech",
+      "category": "poulet"
+    },
+    {
+      "id": "restaurant:R-166",
+      "degree": 1574,
+      "inDegree": 1574,
+      "outDegree": 0,
+      "type": "restaurant",
+      "label": "R-166",
+      "city": "Tanger",
+      "category": "sushi"
+    },
+    {
+      "id": "restaurant:R-002",
+      "degree": 1480,
+      "inDegree": 1480,
+      "outDegree": 0,
+      "type": "restaurant",
+      "label": "R-002",
+      "city": "Casablanca",
+      "category": "tacos"
+    },
+    {
+      "id": "restaurant:R-003",
+      "degree": 1173,
+      "inDegree": 1173,
+      "outDegree": 0,
+      "type": "restaurant",
+      "label": "R-003",
+      "city": "Casablanca",
+      "category": "marocain"
+    },
+    {
+      "id": "restaurant:R-082",
+      "degree": 1120,
+      "inDegree": 1120,
+      "outDegree": 0,
+      "type": "restaurant",
+      "label": "R-082",
+      "city": "Rabat",
+      "category": "burger"
+    },
+    {
+      "id": "restaurant:R-127",
+      "degree": 1001,
+      "inDegree": 1001,
+      "outDegree": 0,
+      "type": "restaurant",
+      "label": "R-127",
+      "city": "Marrakech",
+      "category": "marocain"
+    },
+    {
+      "id": "restaurant:R-167",
+      "degree": 934,
+      "inDegree": 934,
+      "outDegree": 0,
+      "type": "restaurant",
+      "label": "R-167",
+      "city": "Tanger",
+      "category": "pizza"
+    },
+    {
+      "id": "restaurant:R-004",
+      "degree": 919,
+      "inDegree": 919,
+      "outDegree": 0,
+      "type": "restaurant",
+      "label": "R-004",
+      "city": "Casablanca",
+      "category": "healthy"
+    }
+  ],
+  "top_livreurs": [
+    {
+      "id": "courier:L-MAR-03",
+      "degree": 2584,
+      "inDegree": 2584,
+      "outDegree": 0,
+      "type": "courier",
+      "label": "L-MAR-03",
+      "city": "Marrakech",
+      "category": null
+    },
+    {
+      "id": "courier:L-CAS-18",
+      "degree": 653,
+      "inDegree": 653,
+      "outDegree": 0,
+      "type": "courier",
+      "label": "L-CAS-18",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "courier:L-CAS-23",
+      "degree": 650,
+      "inDegree": 650,
+      "outDegree": 0,
+      "type": "courier",
+      "label": "L-CAS-23",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "courier:L-CAS-29",
+      "degree": 632,
+      "inDegree": 632,
+      "outDegree": 0,
+      "type": "courier",
+      "label": "L-CAS-29",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "courier:L-CAS-04",
+      "degree": 631,
+      "inDegree": 631,
+      "outDegree": 0,
+      "type": "courier",
+      "label": "L-CAS-04",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "courier:L-CAS-08",
+      "degree": 631,
+      "inDegree": 631,
+      "outDegree": 0,
+      "type": "courier",
+      "label": "L-CAS-08",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "courier:L-CAS-22",
+      "degree": 631,
+      "inDegree": 631,
+      "outDegree": 0,
+      "type": "courier",
+      "label": "L-CAS-22",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "courier:L-CAS-21",
+      "degree": 626,
+      "inDegree": 626,
+      "outDegree": 0,
+      "type": "courier",
+      "label": "L-CAS-21",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "courier:L-CAS-28",
+      "degree": 626,
+      "inDegree": 626,
+      "outDegree": 0,
+      "type": "courier",
+      "label": "L-CAS-28",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "courier:L-CAS-05",
+      "degree": 621,
+      "inDegree": 621,
+      "outDegree": 0,
+      "type": "courier",
+      "label": "L-CAS-05",
+      "city": "Casablanca",
+      "category": null
+    }
+  ],
+  "top_clients": [
+    {
+      "id": "customer:C-00777",
+      "degree": 196,
+      "inDegree": 0,
+      "outDegree": 196,
+      "type": "customer",
+      "label": "C-00777",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "customer:C-15158",
+      "degree": 11,
+      "inDegree": 0,
+      "outDegree": 11,
+      "type": "customer",
+      "label": "C-15158",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "customer:C-09471",
+      "degree": 11,
+      "inDegree": 0,
+      "outDegree": 11,
+      "type": "customer",
+      "label": "C-09471",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "customer:C-01763",
+      "degree": 11,
+      "inDegree": 0,
+      "outDegree": 11,
+      "type": "customer",
+      "label": "C-01763",
+      "city": "Rabat",
+      "category": null
+    },
+    {
+      "id": "customer:C-04376",
+      "degree": 10,
+      "inDegree": 0,
+      "outDegree": 10,
+      "type": "customer",
+      "label": "C-04376",
+      "city": "Rabat",
+      "category": null
+    },
+    {
+      "id": "customer:C-04830",
+      "degree": 10,
+      "inDegree": 0,
+      "outDegree": 10,
+      "type": "customer",
+      "label": "C-04830",
+      "city": "Tanger",
+      "category": null
+    },
+    {
+      "id": "customer:C-02641",
+      "degree": 10,
+      "inDegree": 0,
+      "outDegree": 10,
+      "type": "customer",
+      "label": "C-02641",
+      "city": "Tanger",
+      "category": null
+    },
+    {
+      "id": "customer:C-10605",
+      "degree": 10,
+      "inDegree": 0,
+      "outDegree": 10,
+      "type": "customer",
+      "label": "C-10605",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "customer:C-10392",
+      "degree": 10,
+      "inDegree": 0,
+      "outDegree": 10,
+      "type": "customer",
+      "label": "C-10392",
+      "city": "Casablanca",
+      "category": null
+    },
+    {
+      "id": "customer:C-08812",
+      "degree": 9,
+      "inDegree": 0,
+      "outDegree": 9,
+      "type": "customer",
+      "label": "C-08812",
+      "city": "Tanger",
+      "category": null
+    }
+  ],
+  "motif_client_commande_restaurant": 52266,
+  "motif_commande_livreur": 44215,
+  "motifs_par_ville": [
+    {
+      "city": "Casablanca",
+      "parcours_client_resto": 21014,
+      "clients": 10926,
+      "restaurants": 80,
+      "livrees": 15333,
+      "annulees": 1466,
+      "parcours_commande_livreur": 17794,
+      "livreurs": 30,
+      "commandes_par_livreur": 593.1
+    },
+    {
+      "city": "Rabat",
+      "parcours_client_resto": 11657,
+      "clients": 6809,
+      "restaurants": 45,
+      "livrees": 8602,
+      "annulees": 846,
+      "parcours_commande_livreur": 9907,
+      "livreurs": 18,
+      "commandes_par_livreur": 550.4
+    },
+    {
+      "city": "Marrakech",
+      "parcours_client_resto": 10445,
+      "clients": 6177,
+      "restaurants": 40,
+      "livrees": 7532,
+      "annulees": 794,
+      "parcours_commande_livreur": 8786,
+      "livreurs": 16,
+      "commandes_par_livreur": 549.1
+    },
+    {
+      "city": "Tanger",
+      "parcours_client_resto": 9150,
+      "clients": 5536,
+      "restaurants": 35,
+      "livrees": 6705,
+      "annulees": 649,
+      "parcours_commande_livreur": 7728,
+      "livreurs": 14,
+      "commandes_par_livreur": 552.0
+    }
+  ],
+  "concentrations": [
+    {
+      "entite": "client",
+      "city": "Casablanca",
+      "id": "C-00777",
+      "n": 196,
+      "zscore": 89.52
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-01763",
+      "n": 11,
+      "zscore": 9.46
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-02641",
+      "n": 10,
+      "zscore": 8.84
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-05749",
+      "n": 9,
+      "zscore": 7.78
+    },
+    {
+      "entite": "restaurant",
+      "city": "Casablanca",
+      "id": "R-001",
+      "n": 2792,
+      "zscore": 6.76
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-11938",
+      "n": 8,
+      "zscore": 6.72
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-09127",
+      "n": 8,
+      "zscore": 6.41
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-04667",
+      "n": 7,
+      "zscore": 5.67
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-15810",
+      "n": 7,
+      "zscore": 5.67
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-10302",
+      "n": 7,
+      "zscore": 5.67
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-03530",
+      "n": 7,
+      "zscore": 5.67
+    },
+    {
+      "entite": "client",
+      "city": "Marrakech",
+      "id": "C-05971",
+      "n": 7,
+      "zscore": 5.57
+    },
+    {
+      "entite": "client",
+      "city": "Marrakech",
+      "id": "C-13106",
+      "n": 7,
+      "zscore": 5.57
+    },
+    {
+      "entite": "client",
+      "city": "Marrakech",
+      "id": "C-06196",
+      "n": 7,
+      "zscore": 5.57
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-00305",
+      "n": 7,
+      "zscore": 5.39
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-13481",
+      "n": 7,
+      "zscore": 5.39
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-11814",
+      "n": 7,
+      "zscore": 5.39
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-02001",
+      "n": 7,
+      "zscore": 5.39
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-07294",
+      "n": 7,
+      "zscore": 5.39
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-06731",
+      "n": 7,
+      "zscore": 5.39
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-05726",
+      "n": 7,
+      "zscore": 5.39
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-10819",
+      "n": 7,
+      "zscore": 5.39
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-07271",
+      "n": 7,
+      "zscore": 5.39
+    },
+    {
+      "entite": "client",
+      "city": "Rabat",
+      "id": "C-02137",
+      "n": 7,
+      "zscore": 5.39
+    },
+    {
+      "entite": "restaurant",
+      "city": "Rabat",
+      "id": "R-081",
+      "n": 1873,
+      "zscore": 5.12
+    },
+    {
+      "entite": "restaurant",
+      "city": "Marrakech",
+      "id": "R-126",
+      "n": 1748,
+      "zscore": 4.86
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-19043",
+      "n": 6,
+      "zscore": 4.61
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-07092",
+      "n": 6,
+      "zscore": 4.61
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-08905",
+      "n": 6,
+      "zscore": 4.61
+    },
+    {
+      "entite": "client",
+      "city": "Tanger",
+      "id": "C-04827",
+      "n": 6,
+      "zscore": 4.61
+    }
+  ],
+  "client_meme_restaurant_4plus": [
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-001",
+      "n": 33
+    },
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-002",
+      "n": 15
+    },
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-003",
+      "n": 13
+    },
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-004",
+      "n": 13
+    },
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-005",
+      "n": 8
+    },
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-006",
+      "n": 6
+    },
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-010",
+      "n": 6
+    },
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-012",
+      "n": 5
+    },
+    {
+      "city": "Tanger",
+      "customer_id": "C-02641",
+      "restaurant_id": "R-166",
+      "n": 4
+    },
+    {
+      "city": "Rabat",
+      "customer_id": "C-00735",
+      "restaurant_id": "R-081",
+      "n": 4
+    },
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-054",
+      "n": 4
+    },
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-015",
+      "n": 4
+    },
+    {
+      "city": "Casablanca",
+      "customer_id": "C-00777",
+      "restaurant_id": "R-008",
+      "n": 4
+    }
+  ],
+  "subset": {
+    "ville": "Rabat",
+    "sommets": 18529,
+    "aretes": 33221
+  },
+  "viz_hot_courier_edges": [
+    {
+      "order_id": "ORD-8772652",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00177",
+      "restaurant_id": "R-136"
+    },
+    {
+      "order_id": "ORD-8753614",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-00181",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8752937",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00189",
+      "restaurant_id": "R-134"
+    },
+    {
+      "order_id": "ORD-8742859",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00190",
+      "restaurant_id": "R-147"
+    },
+    {
+      "order_id": "ORD-8780586",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00261",
+      "restaurant_id": "R-154"
+    },
+    {
+      "order_id": "ORD-0014051",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00309",
+      "restaurant_id": "R-142"
+    },
+    {
+      "order_id": "ORD-8754511",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00321",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8757416",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-00369",
+      "restaurant_id": "R-148"
+    },
+    {
+      "order_id": "ORD-0010665",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00378",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8781248",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00440",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-0006958",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00459",
+      "restaurant_id": "R-134"
+    },
+    {
+      "order_id": "ORD-8749559",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00642",
+      "restaurant_id": "R-141"
+    },
+    {
+      "order_id": "ORD-8750901",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-00735",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-0002276",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00903",
+      "restaurant_id": "R-151"
+    },
+    {
+      "order_id": "ORD-8775153",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-00951",
+      "restaurant_id": "R-130"
+    },
+    {
+      "order_id": "ORD-0016623",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-01028",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-8772816",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-01231",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-0000700",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-01319",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-8780058",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-01593",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8779760",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-01646",
+      "restaurant_id": "R-132"
+    },
+    {
+      "order_id": "ORD-8769909",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-01794",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-8777721",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-01928",
+      "restaurant_id": "R-149"
+    },
+    {
+      "order_id": "ORD-8748558",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-01954",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8744865",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-01969",
+      "restaurant_id": "R-163"
+    },
+    {
+      "order_id": "ORD-8781089",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-01981",
+      "restaurant_id": "R-136"
+    },
+    {
+      "order_id": "ORD-8772873",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02014",
+      "restaurant_id": "R-139"
+    },
+    {
+      "order_id": "ORD-8746740",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02076",
+      "restaurant_id": "R-140"
+    },
+    {
+      "order_id": "ORD-0013627",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02129",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8768276",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02244",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8753253",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-02256",
+      "restaurant_id": "R-142"
+    },
+    {
+      "order_id": "ORD-8771340",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02369",
+      "restaurant_id": "R-157"
+    },
+    {
+      "order_id": "ORD-8749991",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02388",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-0009581",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02397",
+      "restaurant_id": "R-128"
+    },
+    {
+      "order_id": "ORD-8778564",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02501",
+      "restaurant_id": "R-130"
+    },
+    {
+      "order_id": "ORD-0007708",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02513",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-0013032",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02601",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8770536",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02648",
+      "restaurant_id": "R-128"
+    },
+    {
+      "order_id": "ORD-0013986",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02655",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8777627",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02766",
+      "restaurant_id": "R-143"
+    },
+    {
+      "order_id": "ORD-0008076",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02852",
+      "restaurant_id": "R-134"
+    },
+    {
+      "order_id": "ORD-8753650",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-02920",
+      "restaurant_id": "R-131"
+    },
+    {
+      "order_id": "ORD-0004302",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-02975",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8746034",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03161",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-8780706",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03169",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8745418",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03257",
+      "restaurant_id": "R-139"
+    },
+    {
+      "order_id": "ORD-0006620",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03293",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8751753",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03427",
+      "restaurant_id": "R-135"
+    },
+    {
+      "order_id": "ORD-0016097",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03460",
+      "restaurant_id": "R-163"
+    },
+    {
+      "order_id": "ORD-8781195",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03464",
+      "restaurant_id": "R-128"
+    },
+    {
+      "order_id": "ORD-0015048",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03484",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-0013009",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "CANCELLED",
+      "customer_id": "C-03533",
+      "restaurant_id": "R-140"
+    },
+    {
+      "order_id": "ORD-8769453",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03606",
+      "restaurant_id": "R-131"
+    },
+    {
+      "order_id": "ORD-0008788",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03773",
+      "restaurant_id": "R-133"
+    },
+    {
+      "order_id": "ORD-0000991",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03793",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8745098",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-03905",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8750488",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-04023",
+      "restaurant_id": "R-135"
+    },
+    {
+      "order_id": "ORD-8752100",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "CANCELLED",
+      "customer_id": "C-04166",
+      "restaurant_id": "R-141"
+    },
+    {
+      "order_id": "ORD-0003013",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04246",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8750506",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04254",
+      "restaurant_id": "R-130"
+    },
+    {
+      "order_id": "ORD-0004622",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "CANCELLED",
+      "customer_id": "C-04344",
+      "restaurant_id": "R-137"
+    },
+    {
+      "order_id": "ORD-8743600",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04401",
+      "restaurant_id": "R-145"
+    },
+    {
+      "order_id": "ORD-8754793",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-04524",
+      "restaurant_id": "R-144"
+    },
+    {
+      "order_id": "ORD-0004515",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04555",
+      "restaurant_id": "R-159"
+    },
+    {
+      "order_id": "ORD-8742601",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04584",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-0004086",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04595",
+      "restaurant_id": "R-137"
+    },
+    {
+      "order_id": "ORD-0004607",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04596",
+      "restaurant_id": "R-144"
+    },
+    {
+      "order_id": "ORD-8771106",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04618",
+      "restaurant_id": "R-128"
+    },
+    {
+      "order_id": "ORD-8779440",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04668",
+      "restaurant_id": "R-130"
+    },
+    {
+      "order_id": "ORD-8775195",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04752",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8752715",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-04759",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8781709",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04773",
+      "restaurant_id": "R-153"
+    },
+    {
+      "order_id": "ORD-8777577",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04774",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8748377",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-04861",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-8748783",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-04863",
+      "restaurant_id": "R-153"
+    },
+    {
+      "order_id": "ORD-8774028",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04881",
+      "restaurant_id": "R-136"
+    },
+    {
+      "order_id": "ORD-0004385",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-04925",
+      "restaurant_id": "R-133"
+    },
+    {
+      "order_id": "ORD-8754463",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-04996",
+      "restaurant_id": "R-150"
+    },
+    {
+      "order_id": "ORD-0002939",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05084",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8779631",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05139",
+      "restaurant_id": "R-131"
+    },
+    {
+      "order_id": "ORD-0005969",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05242",
+      "restaurant_id": "R-128"
+    },
+    {
+      "order_id": "ORD-0009366",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05311",
+      "restaurant_id": "R-156"
+    },
+    {
+      "order_id": "ORD-0005121",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05335",
+      "restaurant_id": "R-138"
+    },
+    {
+      "order_id": "ORD-0000368",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05491",
+      "restaurant_id": "R-139"
+    },
+    {
+      "order_id": "ORD-0009864",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05520",
+      "restaurant_id": "R-128"
+    },
+    {
+      "order_id": "ORD-0016585",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05529",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-0015038",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05580",
+      "restaurant_id": "R-132"
+    },
+    {
+      "order_id": "ORD-0002793",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05610",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-0001869",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05659",
+      "restaurant_id": "R-143"
+    },
+    {
+      "order_id": "ORD-8768714",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05686",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8781338",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05703",
+      "restaurant_id": "R-132"
+    },
+    {
+      "order_id": "ORD-0004748",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05868",
+      "restaurant_id": "R-128"
+    },
+    {
+      "order_id": "ORD-8744687",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-05921",
+      "restaurant_id": "R-149"
+    },
+    {
+      "order_id": "ORD-8745693",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06025",
+      "restaurant_id": "R-136"
+    },
+    {
+      "order_id": "ORD-0006281",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06128",
+      "restaurant_id": "R-155"
+    },
+    {
+      "order_id": "ORD-8779344",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06178",
+      "restaurant_id": "R-164"
+    },
+    {
+      "order_id": "ORD-8752028",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-06237",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-0004987",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06238",
+      "restaurant_id": "R-151"
+    },
+    {
+      "order_id": "ORD-8751249",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-06395",
+      "restaurant_id": "R-128"
+    },
+    {
+      "order_id": "ORD-8769054",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06406",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-0010364",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06594",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-8776159",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06600",
+      "restaurant_id": "R-135"
+    },
+    {
+      "order_id": "ORD-8771129",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06801",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8781594",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06828",
+      "restaurant_id": "R-132"
+    },
+    {
+      "order_id": "ORD-8746855",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06887",
+      "restaurant_id": "R-134"
+    },
+    {
+      "order_id": "ORD-0002875",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06903",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8753146",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-06961",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-0008484",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-06983",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8767749",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "CANCELLED",
+      "customer_id": "C-06986",
+      "restaurant_id": "R-136"
+    },
+    {
+      "order_id": "ORD-8780146",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-07031",
+      "restaurant_id": "R-136"
+    },
+    {
+      "order_id": "ORD-0001215",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-07038",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-8747876",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-07055",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-8751492",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "PICKED_UP",
+      "customer_id": "C-07091",
+      "restaurant_id": "R-144"
+    },
+    {
+      "order_id": "ORD-0008165",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-07149",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8744383",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-07207",
+      "restaurant_id": "R-165"
+    },
+    {
+      "order_id": "ORD-0013162",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-07237",
+      "restaurant_id": "R-129"
+    },
+    {
+      "order_id": "ORD-8777170",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-07265",
+      "restaurant_id": "R-126"
+    },
+    {
+      "order_id": "ORD-8769129",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-07355",
+      "restaurant_id": "R-130"
+    },
+    {
+      "order_id": "ORD-0006390",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-07369",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8781082",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-07415",
+      "restaurant_id": "R-127"
+    },
+    {
+      "order_id": "ORD-8751991",
+      "courier_id": "L-MAR-03",
+      "city": "Marrakech",
+      "status": "DELIVERED",
+      "customer_id": "C-07529",
+      "restaurant_id": "R-127"
+    }
+  ],
+  "timings_s": {
+    "gf_build_graph": 3.243,
+    "gf_degrees_full": 22.951,
+    "gf_motif_client_commande_restaurant": 9.802,
+    "gf_motif_commande_livreur": 5.659,
+    "gf_degrees_subset_rabat": 67.299,
+    "gf_exports_parquet": 1135.627
+  },
+  "app_id": "app-20261128181355-0018"
+}

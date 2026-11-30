@@ -1,0 +1,117 @@
+
+==============================================================================
+Controle qualite des cles
+==============================================================================
+{'evenements': 138273, 'customer_null': 0, 'restaurant_null': 0, 'courier_null_apres_prise_en_charge': 0, 'restaurants_hors_referentiel': 0}
+[TIMER] gf_build_graph: 3.243 s
+
+==============================================================================
+Graphe FastFood.ma
+==============================================================================
+{'restaurant': 200, 'courier': 78, 'customer': 18503, 'order': 52266} {'HANDLED_BY': 44215, 'FROM_RESTAURANT': 52266, 'PLACED': 52266}
+[TIMER] gf_degrees_full: 22.951 s
+
+==============================================================================
+Top 10 restaurants (nombre de commandes associees)
+==============================================================================
++----------------+------+--------+---------+----------+-----+----------+--------+
+|id              |degree|inDegree|outDegree|type      |label|city      |category|
++----------------+------+--------+---------+----------+-----+----------+--------+
+|restaurant:R-001|2792  |2792    |0        |restaurant|R-001|Casablanca|burger  |
+|restaurant:R-081|1873  |1873    |0        |restaurant|R-081|Rabat     |poulet  |
+|restaurant:R-126|1748  |1748    |0        |restaurant|R-126|Marrakech |poulet  |
+|restaurant:R-166|1574  |1574    |0        |restaurant|R-166|Tanger    |sushi   |
+|restaurant:R-002|1480  |1480    |0        |restaurant|R-002|Casablanca|tacos   |
+|restaurant:R-003|1173  |1173    |0        |restaurant|R-003|Casablanca|marocain|
+|restaurant:R-082|1120  |1120    |0        |restaurant|R-082|Rabat     |burger  |
+|restaurant:R-127|1001  |1001    |0        |restaurant|R-127|Marrakech |marocain|
+|restaurant:R-167|934   |934     |0        |restaurant|R-167|Tanger    |pizza   |
+|restaurant:R-004|919   |919     |0        |restaurant|R-004|Casablanca|healthy |
++----------------+------+--------+---------+----------+-----+----------+--------+
+
+
+==============================================================================
+Top 10 livreurs (nombre de commandes associees)
+==============================================================================
++----------------+------+--------+---------+-------+--------+----------+--------+
+|id              |degree|inDegree|outDegree|type   |label   |city      |category|
++----------------+------+--------+---------+-------+--------+----------+--------+
+|courier:L-MAR-03|2584  |2584    |0        |courier|L-MAR-03|Marrakech |NULL    |
+|courier:L-CAS-18|653   |653     |0        |courier|L-CAS-18|Casablanca|NULL    |
+|courier:L-CAS-23|650   |650     |0        |courier|L-CAS-23|Casablanca|NULL    |
+|courier:L-CAS-29|632   |632     |0        |courier|L-CAS-29|Casablanca|NULL    |
+|courier:L-CAS-04|631   |631     |0        |courier|L-CAS-04|Casablanca|NULL    |
+|courier:L-CAS-08|631   |631     |0        |courier|L-CAS-08|Casablanca|NULL    |
+|courier:L-CAS-22|631   |631     |0        |courier|L-CAS-22|Casablanca|NULL    |
+|courier:L-CAS-21|626   |626     |0        |courier|L-CAS-21|Casablanca|NULL    |
+|courier:L-CAS-28|626   |626     |0        |courier|L-CAS-28|Casablanca|NULL    |
+|courier:L-CAS-05|621   |621     |0        |courier|L-CAS-05|Casablanca|NULL    |
++----------------+------+--------+---------+-------+--------+----------+--------+
+
+
+==============================================================================
+Top 10 clients (nombre de commandes associees)
+==============================================================================
++----------------+------+--------+---------+--------+-------+----------+--------+
+|id              |degree|inDegree|outDegree|type    |label  |city      |category|
++----------------+------+--------+---------+--------+-------+----------+--------+
+|customer:C-00777|196   |0       |196      |customer|C-00777|Casablanca|NULL    |
+|customer:C-15158|11    |0       |11       |customer|C-15158|Casablanca|NULL    |
+|customer:C-09471|11    |0       |11       |customer|C-09471|Casablanca|NULL    |
+|customer:C-01763|11    |0       |11       |customer|C-01763|Rabat     |NULL    |
+|customer:C-04376|10    |0       |10       |customer|C-04376|Rabat     |NULL    |
+|customer:C-04830|10    |0       |10       |customer|C-04830|Tanger    |NULL    |
+|customer:C-10392|10    |0       |10       |customer|C-10392|Casablanca|NULL    |
+|customer:C-10605|10    |0       |10       |customer|C-10605|Casablanca|NULL    |
+|customer:C-02641|10    |0       |10       |customer|C-02641|Tanger    |NULL    |
+|customer:C-08812|9     |0       |9        |customer|C-08812|Tanger    |NULL    |
++----------------+------+--------+---------+--------+-------+----------+--------+
+
+[TIMER] gf_motif_client_commande_restaurant: 9.802 s
+[TIMER] gf_motif_commande_livreur: 5.659 s
+
+==============================================================================
+Repartition des motifs par ville
+==============================================================================
++----------+---------------------+-------+-----------+-------+--------+-------------------------+--------+---------------------+
+|city      |parcours_client_resto|clients|restaurants|livrees|annulees|parcours_commande_livreur|livreurs|commandes_par_livreur|
++----------+---------------------+-------+-----------+-------+--------+-------------------------+--------+---------------------+
+|Casablanca|21014                |10926  |80         |15333  |1466    |17794                    |30      |593.1                |
+|Rabat     |11657                |6809   |45         |8602   |846     |9907                     |18      |550.4                |
+|Marrakech |10445                |6177   |40         |7532   |794     |8786                     |16      |549.1                |
+|Tanger    |9150                 |5536   |35         |6705   |649     |7728                     |14      |552.0                |
++----------+---------------------+-------+-----------+-------+--------+-------------------------+--------+---------------------+
+
+
+==============================================================================
+Concentrations atypiques (z-score > 3, a verifier - pas une preuve de fraude)
+==============================================================================
++----------+----------+-------+----+------+
+|entite    |city      |id     |n   |zscore|
++----------+----------+-------+----+------+
+|client    |Casablanca|C-00777|196 |89.52 |
+|client    |Rabat     |C-01763|11  |9.46  |
+|client    |Tanger    |C-02641|10  |8.84  |
+|client    |Tanger    |C-05749|9   |7.78  |
+|restaurant|Casablanca|R-001  |2792|6.76  |
+|client    |Tanger    |C-11938|8   |6.72  |
+|client    |Rabat     |C-09127|8   |6.41  |
+|client    |Tanger    |C-03530|7   |5.67  |
+|client    |Tanger    |C-10302|7   |5.67  |
+|client    |Tanger    |C-04667|7   |5.67  |
+|client    |Tanger    |C-15810|7   |5.67  |
+|client    |Marrakech |C-13106|7   |5.57  |
+|client    |Marrakech |C-05971|7   |5.57  |
+|client    |Marrakech |C-06196|7   |5.57  |
+|client    |Rabat     |C-11814|7   |5.39  |
+|client    |Rabat     |C-00305|7   |5.39  |
+|client    |Rabat     |C-10819|7   |5.39  |
+|client    |Rabat     |C-13481|7   |5.39  |
+|client    |Rabat     |C-07294|7   |5.39  |
+|client    |Rabat     |C-02001|7   |5.39  |
++----------+----------+-------+----+------+
+only showing top 20 rows
+
+[TIMER] gf_exports_parquet: 1135.627 s
+Temps (s) : {'gf_build_graph': 3.243, 'gf_degrees_full': 22.951, 'gf_motif_client_commande_restaurant': 9.802, 'gf_motif_commande_livreur': 5.659, 'gf_degrees_subset_rabat': 67.299, 'gf_exports_parquet': 1135.627}
+8}

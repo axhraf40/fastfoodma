@@ -1,0 +1,19 @@
+[listener] query demarree : p5_silver_orders_clean id=9184425d-4f52-41b1-aa65-6b8efd9b005c runId=3ba640c4-cc72-4fe7-9823-118f463f1170
+[listener] query demarree : p5_gold_kpi_city_10min id=f61149ba-d697-42ae-8416-a090e6926e91 runId=f28b06e1-755c-453e-862d-0ce45b4a1b6c
+[listener] query demarree : p5_sliding_cancel_rate id=537d3a0b-12b2-4807-aace-53f769a709c2 runId=27f22c61-080f-44b9-9b78-da3acf1d1cce
+[listener] query demarree : p5_courier_sessions id=f56ca08d-c582-46b5-b752-3a40ce3adddc runId=27ec8440-48de-4568-bf94-9dcc5722b4a8
+
+==============================================================================
+Partie 5 [run4] : 4 requetes, arret dans 600s
+==============================================================================
+[silver] batch=16 rows=643 start={'orders': {'2': 27050, '1': 27381, '0': 26995}} end={'orders': {'2': 27289, '1': 27578, '0': 27202}} wm=2026-11-29T04:46:40.000Z
+[silver] batch=17 rows=3035 start={'orders': {'2': 27289, '1': 27578, '0': 27202}} end={'orders': {'2': 28284, '1': 28559, '0': 28261}} wm=2026-11-29T04:55:33.000Z
+[silver] batch=18 rows=1550 start={'orders': {'2': 28284, '1': 28559, '0': 28261}} end={'orders': {'2': 28808, '1': 29059, '0': 28787}} wm=2026-11-29T05:09:22.000Z
+[silver] batch=19 rows=787 start={'orders': {'2': 28808, '1': 29059, '0': 28787}} end={'orders': {'2': 29058, '1': 29303, '0': 29080}} wm=2026-11-29T05:16:25.000Z
+[silver] batch=20 rows=298 start={'orders': {'2': 29058, '1': 29303, '0': 29080}} end={'orders': {'2': 29158, '1': 29408, '0': 29173}} wm=2026-11-29T05:20:57.000Z
+[silver] batch=21 rows=1443 start={'orders': {'2': 29158, '1': 29408, '0': 29173}} end={'orders': {'2': 29654, '1': 29872, '0': 29656}} wm=2026-11-29T05:22:37.000Z
+[listener] query terminee : id=9184425d-4f52-41b1-aa65-6b8efd9b005c
+[listener] query terminee : id=f56ca08d-c582-46b5-b752-3a40ce3adddc
+Partie 5 [run4] arretee proprement
+[listener] query terminee : id=537d3a0b-12b2-4807-aace-53f769a709c2
+[listener] query terminee : id=f61149ba-d697-42ae-8416-a090e6926e91

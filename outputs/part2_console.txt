@@ -1,0 +1,106 @@
+﻿docker : 26/11/28 10:45:49 INFO SparkContext: Running Spark version 3.5.3
+At line:1 char:665
++ ... ct -Last 4; docker exec jupyter spark-submit src/part2_rdd.py 2>&1 |  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (26/11/28 10:45:...k version 3.5.3:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+26/11/28 10:45:49 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+26/11/28 10:45:49 INFO SparkContext: Java version 17.0.12
+26/11/28 10:45:49 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java 
+classes where applicable
+26/11/28 10:45:49 INFO ResourceUtils: ==============================================================
+26/11/28 10:45:49 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/28 10:45:49 INFO ResourceUtils: ==============================================================
+26/11/28 10:45:49 INFO SparkContext: Submitted application: FastFood-Part2-RDD
+26/11/28 10:45:49 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: 
+memory, amount: 768, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: 
+Map(cpus -> name: cpus, amount: 1.0)
+26/11/28 10:45:49 INFO ResourceProfile: Limiting resource is cpu
+26/11/28 10:45:49 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/28 10:45:49 INFO SecurityManager: Changing view acls to: root
+26/11/28 10:45:49 INFO SecurityManager: Changing modify acls to: root
+26/11/28 10:45:49 INFO SecurityManager: Changing view acls groups to: 
+26/11/28 10:45:49 INFO SecurityManager: Changing modify acls groups to: 
+26/11/28 10:45:49 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view 
+permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify 
+permissions: EMPTY
+26/11/28 10:45:50 INFO Utils: Successfully started service 'sparkDriver' on port 39561.
+26/11/28 10:45:50 INFO SparkEnv: Registering MapOutputTracker
+26/11/28 10:45:50 INFO SparkEnv: Registering BlockManagerMaster
+26/11/28 10:45:50 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting 
+topology information
+26/11/28 10:45:50 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/28 10:45:50 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/28 10:45:50 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-705c9319-11e2-49b0-9a91-210622108747
+26/11/28 10:45:50 INFO MemoryStore: MemoryStore started with capacity 280.8 MiB
+26/11/28 10:45:50 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/28 10:45:51 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/28 10:45:51 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/28 10:45:51 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/28 10:45:51 INFO TransportClientFactory: Successfully created connection to spark-master/172.21.0.4:7077 after 
+73 ms (0 ms spent in bootstraps)
+26/11/28 10:45:52 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261128104552-0002
+26/11/28 10:45:52 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261128104552-0002/0 on 
+worker-20261128104318-172.21.0.5-39237 (172.21.0.5:39237) with 2 core(s)
+26/11/28 10:45:52 INFO StandaloneSchedulerBackend: Granted executor ID app-20261128104552-0002/0 on hostPort 
+172.21.0.5:39237 with 2 core(s), 768.0 MiB RAM
+26/11/28 10:45:52 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261128104552-0002/1 on 
+worker-20261128104318-172.21.0.7-35667 (172.21.0.7:35667) with 2 core(s)
+26/11/28 10:45:52 INFO StandaloneSchedulerBackend: Granted executor ID app-20261128104552-0002/1 on hostPort 
+172.21.0.7:35667 with 2 core(s), 768.0 MiB RAM
+26/11/28 10:45:52 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' 
+on port 41805.
+26/11/28 10:45:52 INFO NettyBlockTransferService: Server created on jupyter 0.0.0.0:41805
+26/11/28 10:45:52 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication 
+policy
+26/11/28 10:45:52 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, jupyter, 41805, None)
+26/11/28 10:45:52 INFO BlockManagerMasterEndpoint: Registering block manager jupyter:41805 with 280.8 MiB RAM, 
+BlockManagerId(driver, jupyter, 41805, None)
+26/11/28 10:45:52 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, jupyter, 41805, None)
+26/11/28 10:45:52 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, jupyter, 41805, None)
+26/11/28 10:45:52 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261128104552-0002/1 is now RUNNING
+26/11/28 10:45:52 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261128104552-0002/0 is now RUNNING
+26/11/28 10:45:53 INFO SingleEventLogFileWriter: Logging events to 
+file:/tmp/spark-events/app-20261128104552-0002.inprogress
+26/11/28 10:45:53 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached 
+minRegisteredResourcesRatio: 0.0
+26/11/28 10:45:56 WARN MetricsConfig: Cannot locate configuration: tried 
+hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[TIMER] count_total: 22.869 s
+Evenements lus : 50000
+[TIMER] rdd_ca_par_ville: 14.01 s
+[TIMER] rdd_panier_moyen: 2.184 s
+
+==============================================================================
+CA total et panier moyen par ville (commandes DELIVERED)
+==============================================================================
+ville              CA (MAD)  nb livrees  panier moyen
+Casablanca       936,861.96        6340        147.77
+Rabat            523,687.27        3525        148.56
+Marrakech        440,642.82        2982        147.77
+Tanger           399,419.09        2737        145.93
+[TIMER] rdd_top5_restaurants: 1.255 s
+
+==============================================================================
+Top 5 restaurants (commandes livrees)
+==============================================================================
+R-001: 819
+R-081: 590
+R-126: 519
+R-166: 463
+R-002: 446
+
+==============================================================================
+Lineage (toDebugString) de avg_basket
+==============================================================================
+(2) PythonRDD[13] at collect at /opt/project/src/part2_rdd.py:34 []
+ |  MapPartitionsRDD[11] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[10] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(2) PairwiseRDD[9] at aggregateByKey at /opt/project/src/part2_rdd.py:25 []
+    |  PythonRDD[8] at aggregateByKey at /opt/project/src/part2_rdd.py:25 []
+    |  PythonRDD[3] at RDD at PythonRDD.scala:53 []
+    |      CachedPartitions: 2; MemorySize: 775.1 KiB; DiskSize: 0.0 B
+    |  s3a://lake/bronze/history/orders_history.jsonl MapPartitionsRDD[1] at textFile at NativeMethodAccessorImpl.java:0 []
+    |  s3a://lake/bronze/history/orders_history.jsonl HadoopRDD[0] at textFile at NativeMethodAccessorImpl.java:0 []
+Temps (s) : {'count_total': 22.869, 'rdd_ca_par_ville': 14.01, 'rdd_panier_moyen': 2.184, 'rdd_top5_restaurants': 1.255}

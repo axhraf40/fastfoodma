@@ -1,0 +1,76 @@
+{
+  "total_events": 50000,
+  "ca_panier_par_ville": [
+    {
+      "city": "Casablanca",
+      "ca_mad": 936861.96,
+      "nb_livrees": 6340,
+      "panier_moyen": 147.77
+    },
+    {
+      "city": "Rabat",
+      "ca_mad": 523687.27,
+      "nb_livrees": 3525,
+      "panier_moyen": 148.56
+    },
+    {
+      "city": "Marrakech",
+      "ca_mad": 440642.82,
+      "nb_livrees": 2982,
+      "panier_moyen": 147.77
+    },
+    {
+      "city": "Tanger",
+      "ca_mad": 399419.09,
+      "nb_livrees": 2737,
+      "panier_moyen": 145.93
+    }
+  ],
+  "top5_restaurants": [
+    {
+      "restaurant_id": "R-001",
+      "nb_livrees": 819
+    },
+    {
+      "restaurant_id": "R-081",
+      "nb_livrees": 590
+    },
+    {
+      "restaurant_id": "R-126",
+      "nb_livrees": 519
+    },
+    {
+      "restaurant_id": "R-166",
+      "nb_livrees": 463
+    },
+    {
+      "restaurant_id": "R-002",
+      "nb_livrees": 446
+    }
+  ],
+  "lineage_avg_basket": "(2) PythonRDD[13] at collect at /opt/project/src/part2_rdd.py:34 []\n |  MapPartitionsRDD[11] at mapPartitions at PythonRDD.scala:160 []\n |  ShuffledRDD[10] at partitionBy at NativeMethodAccessorImpl.java:0 []\n +-(2) PairwiseRDD[9] at aggregateByKey at /opt/project/src/part2_rdd.py:25 []\n    |  PythonRDD[8] at aggregateByKey at /opt/project/src/part2_rdd.py:25 []\n    |  PythonRDD[3] at RDD at PythonRDD.scala:53 []\n    |      CachedPartitions: 2; MemorySize: 775.1 KiB; DiskSize: 0.0 B\n    |  s3a://lake/bronze/history/orders_history.jsonl MapPartitionsRDD[1] at textFile at NativeMethodAccessorImpl.java:0 []\n    |  s3a://lake/bronze/history/orders_history.jsonl HadoopRDD[0] at textFile at NativeMethodAccessorImpl.java:0 []",
+  "lineage_top5": "(2) PythonRDD[23] at RDD at PythonRDD.scala:53 []\n |  MapPartitionsRDD[22] at mapPartitions at PythonRDD.scala:160 []\n |  ShuffledRDD[21] at partitionBy at NativeMethodAccessorImpl.java:0 []\n +-(2) PairwiseRDD[20] at reduceByKey at /opt/project/src/part2_rdd.py:60 []\n    |  PythonRDD[19] at reduceByKey at /opt/project/src/part2_rdd.py:60 []\n    |  PythonRDD[3] at RDD at PythonRDD.scala:53 []\n    |      CachedPartitions: 2; MemorySize: 775.1 KiB; DiskSize: 0.0 B\n    |  s3a://lake/bronze/history/orders_history.jsonl MapPartitionsRDD[1] at textFile at NativeMethodAccessorImpl.java:0 []\n    |  s3a://lake/bronze/history/orders_history.jsonl HadoopRDD[0] at textFile at NativeMethodAccessorImpl.java:0 []",
+  "transformations": [
+    "textFile",
+    "map(json.loads)",
+    "filter",
+    "map",
+    "reduceByKey",
+    "aggregateByKey",
+    "mapValues",
+    "cache (marquage)"
+  ],
+  "actions": [
+    "count",
+    "collect",
+    "takeOrdered"
+  ],
+  "timings_s": {
+    "count_total": 22.869,
+    "rdd_ca_par_ville": 14.01,
+    "rdd_panier_moyen": 2.184,
+    "rdd_top5_restaurants": 1.255
+  },
+  "num_partitions_input": 2,
+  "app_id": "app-20261128104552-0002"
+}

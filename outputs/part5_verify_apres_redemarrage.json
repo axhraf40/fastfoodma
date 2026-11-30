@@ -1,0 +1,518 @@
+{
+  "tag": "apres_redemarrage",
+  "gold_rows": 20,
+  "gold_sample": [
+    {
+      "window_start": "2026-11-28 14:30:00",
+      "window_end": "2026-11-28 14:40:00",
+      "city": "Casablanca",
+      "nb_commandes": 1453,
+      "nb_livrees": 1224,
+      "ca_mad": 181820.18,
+      "nb_evenements": 3682
+    },
+    {
+      "window_start": "2026-11-28 14:30:00",
+      "window_end": "2026-11-28 14:40:00",
+      "city": "Marrakech",
+      "nb_commandes": 731,
+      "nb_livrees": 624,
+      "ca_mad": 91687.57,
+      "nb_evenements": 1875
+    },
+    {
+      "window_start": "2026-11-28 14:30:00",
+      "window_end": "2026-11-28 14:40:00",
+      "city": "Rabat",
+      "nb_commandes": 726,
+      "nb_livrees": 702,
+      "ca_mad": 104426.62,
+      "nb_evenements": 1950
+    },
+    {
+      "window_start": "2026-11-28 14:30:00",
+      "window_end": "2026-11-28 14:40:00",
+      "city": "Tanger",
+      "nb_commandes": 624,
+      "nb_livrees": 572,
+      "ca_mad": 82117.78,
+      "nb_evenements": 1605
+    },
+    {
+      "window_start": "2026-11-28 14:20:00",
+      "window_end": "2026-11-28 14:30:00",
+      "city": "Casablanca",
+      "nb_commandes": 1168,
+      "nb_livrees": 1446,
+      "ca_mad": 214912.5,
+      "nb_evenements": 4242
+    },
+    {
+      "window_start": "2026-11-28 14:20:00",
+      "window_end": "2026-11-28 14:30:00",
+      "city": "Marrakech",
+      "nb_commandes": 609,
+      "nb_livrees": 819,
+      "ca_mad": 122679.21,
+      "nb_evenements": 2234
+    },
+    {
+      "window_start": "2026-11-28 14:20:00",
+      "window_end": "2026-11-28 14:30:00",
+      "city": "Rabat",
+      "nb_commandes": 610,
+      "nb_livrees": 844,
+      "ca_mad": 125245.11,
+      "nb_evenements": 2347
+    },
+    {
+      "window_start": "2026-11-28 14:20:00",
+      "window_end": "2026-11-28 14:30:00",
+      "city": "Tanger",
+      "nb_commandes": 499,
+      "nb_livrees": 641,
+      "ca_mad": 95824.83,
+      "nb_evenements": 1860
+    },
+    {
+      "window_start": "2026-11-28 14:10:00",
+      "window_end": "2026-11-28 14:20:00",
+      "city": "Casablanca",
+      "nb_commandes": 1463,
+      "nb_livrees": 494,
+      "ca_mad": 69518.84,
+      "nb_evenements": 4073
+    },
+    {
+      "window_start": "2026-11-28 14:10:00",
+      "window_end": "2026-11-28 14:20:00",
+      "city": "Marrakech",
+      "nb_commandes": 771,
+      "nb_livrees": 244,
+      "ca_mad": 37398.64,
+      "nb_evenements": 2195
+    },
+    {
+      "window_start": "2026-11-28 14:10:00",
+      "window_end": "2026-11-28 14:20:00",
+      "city": "Rabat",
+      "nb_commandes": 799,
+      "nb_livrees": 240,
+      "ca_mad": 36644.13,
+      "nb_evenements": 2265
+    },
+    {
+      "window_start": "2026-11-28 14:10:00",
+      "window_end": "2026-11-28 14:20:00",
+      "city": "Tanger",
+      "nb_commandes": 649,
+      "nb_livrees": 217,
+      "ca_mad": 32520.3,
+      "nb_evenements": 1820
+    },
+    {
+      "window_start": "2026-11-28 14:00:00",
+      "window_end": "2026-11-28 14:10:00",
+      "city": "Casablanca",
+      "nb_commandes": 2071,
+      "nb_livrees": 0,
+      "ca_mad": 0.0,
+      "nb_evenements": 2938
+    },
+    {
+      "window_start": "2026-11-28 14:00:00",
+      "window_end": "2026-11-28 14:10:00",
+      "city": "Marrakech",
+      "nb_commandes": 1084,
+      "nb_livrees": 0,
+      "ca_mad": 0.0,
+      "nb_evenements": 1536
+    },
+    {
+      "window_start": "2026-11-28 14:00:00",
+      "window_end": "2026-11-28 14:10:00",
+      "city": "Rabat",
+      "nb_commandes": 1184,
+      "nb_livrees": 1,
+      "ca_mad": 69.41,
+      "nb_evenements": 1643
+    },
+    {
+      "window_start": "2026-11-28 14:00:00",
+      "window_end": "2026-11-28 14:10:00",
+      "city": "Tanger",
+      "nb_commandes": 932,
+      "nb_livrees": 0,
+      "ca_mad": 0.0,
+      "nb_evenements": 1298
+    }
+  ],
+  "gold_by_city": [
+    {
+      "city": "Casablanca",
+      "fenetres": 5,
+      "commandes": 7350,
+      "ca_mad": 466251.52
+    },
+    {
+      "city": "Marrakech",
+      "fenetres": 5,
+      "commandes": 3843,
+      "ca_mad": 251765.42
+    },
+    {
+      "city": "Rabat",
+      "fenetres": 5,
+      "commandes": 3982,
+      "ca_mad": 266385.27
+    },
+    {
+      "city": "Tanger",
+      "fenetres": 5,
+      "commandes": 3200,
+      "ca_mad": 210462.91
+    }
+  ],
+  "delta_history": [
+    {
+      "version": "6",
+      "timestamp": "2026-11-28 17:43:12",
+      "operation": "STREAMING UPDATE",
+      "operationParameters": "{'epochId': '6', 'outputMode': 'Append', 'queryId': 'f61149ba-d697-42ae-8416-a090e6926e91'}",
+      "operationMetrics": "{'numOutputRows': '8', 'numRemovedFiles': '0', 'numAddedFiles': '6', 'numOutputBytes': '12898'}"
+    },
+    {
+      "version": "5",
+      "timestamp": "2026-11-28 17:37:39",
+      "operation": "STREAMING UPDATE",
+      "operationParameters": "{'epochId': '5', 'outputMode': 'Append', 'queryId': 'f61149ba-d697-42ae-8416-a090e6926e91'}",
+      "operationMetrics": "{'numOutputRows': '4', 'numRemovedFiles': '0', 'numAddedFiles': '3', 'numOutputBytes': '7329'}"
+    },
+    {
+      "version": "4",
+      "timestamp": "2026-11-28 17:31:33",
+      "operation": "STREAMING UPDATE",
+      "operationParameters": "{'epochId': '4', 'outputMode': 'Append', 'queryId': 'f61149ba-d697-42ae-8416-a090e6926e91'}",
+      "operationMetrics": "{'numOutputRows': '4', 'numRemovedFiles': '0', 'numAddedFiles': '3', 'numOutputBytes': '6487'}"
+    },
+    {
+      "version": "3",
+      "timestamp": "2026-11-28 17:28:37",
+      "operation": "STREAMING UPDATE",
+      "operationParameters": "{'epochId': '3', 'outputMode': 'Append', 'queryId': 'f61149ba-d697-42ae-8416-a090e6926e91'}",
+      "operationMetrics": "{'numOutputRows': '4', 'numRemovedFiles': '0', 'numAddedFiles': '3', 'numOutputBytes': '7381'}"
+    },
+    {
+      "version": "2",
+      "timestamp": "2026-11-28 17:11:29",
+      "operation": "STREAMING UPDATE",
+      "operationParameters": "{'epochId': '2', 'outputMode': 'Append', 'queryId': 'f61149ba-d697-42ae-8416-a090e6926e91'}",
+      "operationMetrics": "{'numOutputRows': '0', 'numRemovedFiles': '0', 'numAddedFiles': '0', 'numOutputBytes': '843'}"
+    },
+    {
+      "version": "1",
+      "timestamp": "2026-11-28 14:44:47",
+      "operation": "STREAMING UPDATE",
+      "operationParameters": "{'epochId': '1', 'outputMode': 'Append', 'queryId': 'f61149ba-d697-42ae-8416-a090e6926e91'}",
+      "operationMetrics": "{'numOutputRows': '0', 'numRemovedFiles': '0', 'numAddedFiles': '0', 'numOutputBytes': '843'}"
+    },
+    {
+      "version": "0",
+      "timestamp": "2026-11-28 14:41:36",
+      "operation": "STREAMING UPDATE",
+      "operationParameters": "{'epochId': '0', 'outputMode': 'Append', 'queryId': 'f61149ba-d697-42ae-8416-a090e6926e91'}",
+      "operationMetrics": "{'numOutputRows': '0', 'numRemovedFiles': '0', 'numAddedFiles': '0', 'numOutputBytes': '843'}"
+    }
+  ],
+  "silver_rows": 89179,
+  "silver_distinct_order_status": 89179,
+  "silver_duplicates": 0,
+  "silver_by_city": [
+    {
+      "city": "Casablanca",
+      "count": 35630
+    },
+    {
+      "city": "Marrakech",
+      "count": 18061
+    },
+    {
+      "city": "Rabat",
+      "count": 19822
+    },
+    {
+      "city": "Tanger",
+      "count": 15666
+    }
+  ],
+  "cancel_rate_sliding_rows": 284,
+  "cancel_rate_sliding_sample": [
+    {
+      "window_start": "2026-11-29 05:15:00",
+      "window_end": "2026-11-29 05:25:00",
+      "city": "Casablanca",
+      "nb_creees": 207,
+      "nb_annulees": 17,
+      "taux_annulation": 0.0821
+    },
+    {
+      "window_start": "2026-11-29 05:15:00",
+      "window_end": "2026-11-29 05:25:00",
+      "city": "Tanger",
+      "nb_creees": 84,
+      "nb_annulees": 15,
+      "taux_annulation": 0.1786
+    },
+    {
+      "window_start": "2026-11-29 05:15:00",
+      "window_end": "2026-11-29 05:25:00",
+      "city": "Marrakech",
+      "nb_creees": 109,
+      "nb_annulees": 21,
+      "taux_annulation": 0.1927
+    },
+    {
+      "window_start": "2026-11-29 05:15:00",
+      "window_end": "2026-11-29 05:25:00",
+      "city": "Rabat",
+      "nb_creees": 115,
+      "nb_annulees": 17,
+      "taux_annulation": 0.1478
+    },
+    {
+      "window_start": "2026-11-29 05:10:00",
+      "window_end": "2026-11-29 05:20:00",
+      "city": "Casablanca",
+      "nb_creees": 523,
+      "nb_annulees": 24,
+      "taux_annulation": 0.0459
+    },
+    {
+      "window_start": "2026-11-29 05:10:00",
+      "window_end": "2026-11-29 05:20:00",
+      "city": "Tanger",
+      "nb_creees": 225,
+      "nb_annulees": 10,
+      "taux_annulation": 0.0444
+    },
+    {
+      "window_start": "2026-11-29 05:10:00",
+      "window_end": "2026-11-29 05:20:00",
+      "city": "Marrakech",
+      "nb_creees": 258,
+      "nb_annulees": 29,
+      "taux_annulation": 0.1124
+    },
+    {
+      "window_start": "2026-11-29 05:10:00",
+      "window_end": "2026-11-29 05:20:00",
+      "city": "Rabat",
+      "nb_creees": 309,
+      "nb_annulees": 19,
+      "taux_annulation": 0.0615
+    },
+    {
+      "window_start": "2026-11-29 05:05:00",
+      "window_end": "2026-11-29 05:15:00",
+      "city": "Casablanca",
+      "nb_creees": 741,
+      "nb_annulees": 21,
+      "taux_annulation": 0.0283
+    },
+    {
+      "window_start": "2026-11-29 05:05:00",
+      "window_end": "2026-11-29 05:15:00",
+      "city": "Tanger",
+      "nb_creees": 313,
+      "nb_annulees": 9,
+      "taux_annulation": 0.0288
+    },
+    {
+      "window_start": "2026-11-29 05:05:00",
+      "window_end": "2026-11-29 05:15:00",
+      "city": "Marrakech",
+      "nb_creees": 373,
+      "nb_annulees": 16,
+      "taux_annulation": 0.0429
+    },
+    {
+      "window_start": "2026-11-29 05:05:00",
+      "window_end": "2026-11-29 05:15:00",
+      "city": "Rabat",
+      "nb_creees": 422,
+      "nb_annulees": 10,
+      "taux_annulation": 0.0237
+    }
+  ],
+  "courier_sessions_rows": 702,
+  "courier_sessions_sample": [
+    {
+      "courier_id": "L-TNG-09",
+      "city": "Tanger",
+      "session_start": "2026-11-29 02:24:21",
+      "session_end": "2026-11-29 05:52:13",
+      "nb_evenements": 473,
+      "duree_session_min": 207.9
+    },
+    {
+      "courier_id": "L-CAS-20",
+      "city": "Casablanca",
+      "session_start": "2026-11-29 02:27:29",
+      "session_end": "2026-11-29 05:52:39",
+      "nb_evenements": 402,
+      "duree_session_min": 205.2
+    },
+    {
+      "courier_id": "L-RAB-04",
+      "city": "Rabat",
+      "session_start": "2026-11-29 02:21:23",
+      "session_end": "2026-11-29 05:09:39",
+      "nb_evenements": 355,
+      "duree_session_min": 168.3
+    },
+    {
+      "courier_id": "L-CAS-26",
+      "city": "Casablanca",
+      "session_start": "2026-11-29 02:25:07",
+      "session_end": "2026-11-29 05:05:56",
+      "nb_evenements": 323,
+      "duree_session_min": 160.8
+    },
+    {
+      "courier_id": "L-MAR-09",
+      "city": "Marrakech",
+      "session_start": "2026-11-29 02:25:03",
+      "session_end": "2026-11-29 05:04:50",
+      "nb_evenements": 202,
+      "duree_session_min": 159.8
+    },
+    {
+      "courier_id": "L-CAS-27",
+      "city": "Casablanca",
+      "session_start": "2026-11-29 02:22:54",
+      "session_end": "2026-11-29 05:00:28",
+      "nb_evenements": 353,
+      "duree_session_min": 157.6
+    },
+    {
+      "courier_id": "L-RAB-09",
+      "city": "Rabat",
+      "session_start": "2026-11-29 03:44:17",
+      "session_end": "2026-11-29 05:54:14",
+      "nb_evenements": 234,
+      "duree_session_min": 130.0
+    },
+    {
+      "courier_id": "L-CAS-03",
+      "city": "Casablanca",
+      "session_start": "2026-11-29 03:46:26",
+      "session_end": "2026-11-29 05:54:10",
+      "nb_evenements": 221,
+      "duree_session_min": 127.7
+    },
+    {
+      "courier_id": "L-RAB-10",
+      "city": "Rabat",
+      "session_start": "2026-11-29 02:21:49",
+      "session_end": "2026-11-29 04:24:26",
+      "nb_evenements": 261,
+      "duree_session_min": 122.6
+    },
+    {
+      "courier_id": "L-MAR-15",
+      "city": "Marrakech",
+      "session_start": "2026-11-29 02:22:52",
+      "session_end": "2026-11-29 04:25:27",
+      "nb_evenements": 178,
+      "duree_session_min": 122.6
+    },
+    {
+      "courier_id": "L-CAS-21",
+      "city": "Casablanca",
+      "session_start": "2026-11-29 02:21:07",
+      "session_end": "2026-11-29 04:21:30",
+      "nb_evenements": 223,
+      "duree_session_min": 120.4
+    },
+    {
+      "courier_id": "L-RAB-08",
+      "city": "Rabat",
+      "session_start": "2026-11-29 03:52:22",
+      "session_end": "2026-11-29 05:52:01",
+      "nb_evenements": 214,
+      "duree_session_min": 119.7
+    }
+  ],
+  "checkpoint_offsets_files": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24"
+  ],
+  "checkpoint_commits_files": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
+  ],
+  "checkpoint_last_offset_file": "v1\n{\"batchWatermarkMs\":1795932032000,\"batchTimestampMs\":1795888221528,\"conf\":{\"spark.sql.streaming.stateStore.providerClass\":\"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider\",\"spark.sql.streaming.join.stateFormatVersion\":\"2\",\"spark.sql.streaming.stateStore.compression.codec\":\"lz4\",\"spark.sql.streaming.stateStore.rocksdb.formatVersion\":\"5\",\"spark.sql.streaming.statefulOperator.useStrictDistribution\":\"true\",\"spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion\":\"2\",\"spark.sql.streaming.multipleWatermarkPolicy\":\"min\",\"spark.sql.streaming.aggregation.stateFormatVersion\":\"2\",\"spark.sql.shuffle.partitions\":\"8\"}}\n{\"orders\":{\"2\":30252,\"1\":30464,\"0\":30233}}",
+  "checkpoint_source_offsets": {
+    "orders": {
+      "2": 30252,
+      "1": 30464,
+      "0": 30233
+    }
+  },
+  "kafka_log_end_offsets": {
+    "0": 30233,
+    "1": 30464,
+    "2": 30252
+  },
+  "kafka_group_committed": {
+    "0": 30233,
+    "1": 30464,
+    "2": 30252
+  },
+  "kafka_total_messages": 90949
+}

@@ -1,0 +1,17 @@
+{
+  "spark_version": "3.5.3",
+  "master": "spark://spark-master:7077",
+  "app_name": "FastFood-Part1-Cluster",
+  "application_id": "app-20261128104453-0001",
+  "default_parallelism": 4,
+  "executors": [
+    "172.21.0.5:34349",
+    "jupyter:41505",
+    "172.21.0.7:46081"
+  ],
+  "executor_hosts": [
+    "spark-worker-1",
+    "spark-worker-2"
+  ],
+  "bucket_lake_exists": true
+}

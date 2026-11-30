@@ -1,0 +1,81 @@
+﻿docker : 26/11/28 10:44:41 INFO SparkContext: Running Spark version 3.5.3
+At line:1 char:355
++ ... ata Mardi"; docker exec jupyter spark-submit src/part1_cluster.py 2>& ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (26/11/28 10:44:...k version 3.5.3:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+26/11/28 10:44:41 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+26/11/28 10:44:41 INFO SparkContext: Java version 17.0.12
+26/11/28 10:44:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java 
+classes where applicable
+26/11/28 10:44:42 INFO ResourceUtils: ==============================================================
+26/11/28 10:44:42 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/28 10:44:42 INFO ResourceUtils: ==============================================================
+26/11/28 10:44:42 INFO SparkContext: Submitted application: FastFood-Part1-Cluster
+26/11/28 10:44:42 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: 
+memory, amount: 768, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: 
+Map(cpus -> name: cpus, amount: 1.0)
+26/11/28 10:44:42 INFO ResourceProfile: Limiting resource is cpu
+26/11/28 10:44:42 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/28 10:44:43 INFO SecurityManager: Changing view acls to: root
+26/11/28 10:44:43 INFO SecurityManager: Changing modify acls to: root
+26/11/28 10:44:43 INFO SecurityManager: Changing view acls groups to: 
+26/11/28 10:44:43 INFO SecurityManager: Changing modify acls groups to: 
+26/11/28 10:44:43 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view 
+permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify 
+permissions: EMPTY
+26/11/28 10:44:44 INFO Utils: Successfully started service 'sparkDriver' on port 35413.
+26/11/28 10:44:44 INFO SparkEnv: Registering MapOutputTracker
+26/11/28 10:44:44 INFO SparkEnv: Registering BlockManagerMaster
+26/11/28 10:44:45 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting 
+topology information
+26/11/28 10:44:45 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/28 10:44:45 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/28 10:44:45 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-6bb6ab44-3d99-4733-bfff-07f39244ee8a
+26/11/28 10:44:45 INFO MemoryStore: MemoryStore started with capacity 280.8 MiB
+26/11/28 10:44:45 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/28 10:44:49 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/28 10:44:52 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/28 10:44:53 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/11/28 10:44:53 INFO TransportClientFactory: Successfully created connection to spark-master/172.21.0.4:7077 after 
+122 ms (0 ms spent in bootstraps)
+26/11/28 10:44:53 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261128104453-0001
+26/11/28 10:44:53 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261128104453-0001/0 on 
+worker-20261128104318-172.21.0.5-39237 (172.21.0.5:39237) with 2 core(s)
+26/11/28 10:44:53 INFO StandaloneSchedulerBackend: Granted executor ID app-20261128104453-0001/0 on hostPort 
+172.21.0.5:39237 with 2 core(s), 768.0 MiB RAM
+26/11/28 10:44:53 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261128104453-0001/1 on 
+worker-20261128104318-172.21.0.7-35667 (172.21.0.7:35667) with 2 core(s)
+26/11/28 10:44:53 INFO StandaloneSchedulerBackend: Granted executor ID app-20261128104453-0001/1 on hostPort 
+172.21.0.7:35667 with 2 core(s), 768.0 MiB RAM
+26/11/28 10:44:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' 
+on port 41505.
+26/11/28 10:44:53 INFO NettyBlockTransferService: Server created on jupyter 0.0.0.0:41505
+26/11/28 10:44:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication 
+policy
+26/11/28 10:44:54 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, jupyter, 41505, None)
+26/11/28 10:44:54 INFO BlockManagerMasterEndpoint: Registering block manager jupyter:41505 with 280.8 MiB RAM, 
+BlockManagerId(driver, jupyter, 41505, None)
+26/11/28 10:44:54 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, jupyter, 41505, None)
+26/11/28 10:44:54 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, jupyter, 41505, None)
+26/11/28 10:44:54 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261128104453-0001/1 is now RUNNING
+26/11/28 10:44:54 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261128104453-0001/0 is now RUNNING
+26/11/28 10:44:55 INFO SingleEventLogFileWriter: Logging events to 
+file:/tmp/spark-events/app-20261128104453-0001.inprogress
+26/11/28 10:44:56 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached 
+minRegisteredResourcesRatio: 0.0
+
+==============================================================================
+Partie 1 - informations du cluster
+==============================================================================
+spark_version         : 3.5.3
+master                : spark://spark-master:7077
+app_name              : FastFood-Part1-Cluster
+application_id        : app-20261128104453-0001
+default_parallelism   : 4
+executors             : ['172.21.0.5:34349', 'jupyter:41505', '172.21.0.7:46081']
+executor_hosts        : ['spark-worker-1', 'spark-worker-2']
+26/11/28 10:45:17 WARN MetricsConfig: Cannot locate configuration: tried 
+hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+bucket_lake_exists    : True

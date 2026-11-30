@@ -1,0 +1,115 @@
+
+==============================================================================
+Gold Delta - lake/gold/kpi_city_10min (relecture batch)
+==============================================================================
++-------------------+-------------------+----------+------------+----------+---------+-------------+
+|window_start       |window_end         |city      |nb_commandes|nb_livrees|ca_mad   |nb_evenements|
++-------------------+-------------------+----------+------------+----------+---------+-------------+
+|2026-11-28 14:30:00|2026-11-28 14:40:00|Casablanca|1453        |1224      |181820.18|3682         |
+|2026-11-28 14:30:00|2026-11-28 14:40:00|Marrakech |731         |624       |91687.57 |1875         |
+|2026-11-28 14:30:00|2026-11-28 14:40:00|Rabat     |726         |702       |104426.62|1950         |
+|2026-11-28 14:30:00|2026-11-28 14:40:00|Tanger    |624         |572       |82117.78 |1605         |
+|2026-11-28 14:20:00|2026-11-28 14:30:00|Casablanca|1168        |1446      |214912.5 |4242         |
+|2026-11-28 14:20:00|2026-11-28 14:30:00|Marrakech |609         |819       |122679.21|2234         |
+|2026-11-28 14:20:00|2026-11-28 14:30:00|Rabat     |610         |844       |125245.11|2347         |
+|2026-11-28 14:20:00|2026-11-28 14:30:00|Tanger    |499         |641       |95824.83 |1860         |
+|2026-11-28 14:10:00|2026-11-28 14:20:00|Casablanca|1463        |494       |69518.84 |4073         |
+|2026-11-28 14:10:00|2026-11-28 14:20:00|Marrakech |771         |244       |37398.64 |2195         |
+|2026-11-28 14:10:00|2026-11-28 14:20:00|Rabat     |799         |240       |36644.13 |2265         |
+|2026-11-28 14:10:00|2026-11-28 14:20:00|Tanger    |649         |217       |32520.3  |1820         |
+|2026-11-28 14:00:00|2026-11-28 14:10:00|Casablanca|2071        |0         |0.0      |2938         |
+|2026-11-28 14:00:00|2026-11-28 14:10:00|Marrakech |1084        |0         |0.0      |1536         |
+|2026-11-28 14:00:00|2026-11-28 14:10:00|Rabat     |1184        |1         |69.41    |1643         |
+|2026-11-28 14:00:00|2026-11-28 14:10:00|Tanger    |932         |0         |0.0      |1298         |
++-------------------+-------------------+----------+------------+----------+---------+-------------+
+only showing top 16 rows
+
+
+==============================================================================
+DESCRIBE HISTORY (table Delta Gold)
+==============================================================================
++-------+-------------------+----------------+------------------------------------------------------------+------------------------------------------------------------+
+|version|          timestamp|       operation|                                         operationParameters|                                            operationMetrics|
++-------+-------------------+----------------+------------------------------------------------------------+------------------------------------------------------------+
+|      6|2026-11-28 17:43:12|STREAMING UPDATE|{outputMode -> Append, queryId -> f61149ba-d697-42ae-8416...|{numRemovedFiles -> 0, numOutputRows -> 8, numOutputBytes...|
+|      5|2026-11-28 17:37:39|STREAMING UPDATE|{outputMode -> Append, queryId -> f61149ba-d697-42ae-8416...|{numRemovedFiles -> 0, numOutputRows -> 4, numOutputBytes...|
+|      4|2026-11-28 17:31:33|STREAMING UPDATE|{outputMode -> Append, queryId -> f61149ba-d697-42ae-8416...|{numRemovedFiles -> 0, numOutputRows -> 4, numOutputBytes...|
+|      3|2026-11-28 17:28:37|STREAMING UPDATE|{outputMode -> Append, queryId -> f61149ba-d697-42ae-8416...|{numRemovedFiles -> 0, numOutputRows -> 4, numOutputBytes...|
+|      2|2026-11-28 17:11:29|STREAMING UPDATE|{outputMode -> Append, queryId -> f61149ba-d697-42ae-8416...|{numRemovedFiles -> 0, numOutputRows -> 0, numOutputBytes...|
+|      1|2026-11-28 14:44:47|STREAMING UPDATE|{outputMode -> Append, queryId -> f61149ba-d697-42ae-8416...|{numRemovedFiles -> 0, numOutputRows -> 0, numOutputBytes...|
+|      0|2026-11-28 14:41:36|STREAMING UPDATE|{outputMode -> Append, queryId -> f61149ba-d697-42ae-8416...|{numRemovedFiles -> 0, numOutputRows -> 0, numOutputBytes...|
++-------+-------------------+----------------+------------------------------------------------------------+------------------------------------------------------------+
+
+
+==============================================================================
+Silver - lake/silver/orders_clean
+==============================================================================
+lignes=89179 distinct(order_id,status)=89179 doublons=0
++----------+-----+
+|      city|count|
++----------+-----+
+|Casablanca|35630|
+| Marrakech|18061|
+|     Rabat|19822|
+|    Tanger|15666|
++----------+-----+
+
+
+==============================================================================
+cancel_rate_sliding
+==============================================================================
++-------------------+-------------------+----------+---------+-----------+---------------+
+|window_start       |window_end         |city      |nb_creees|nb_annulees|taux_annulation|
++-------------------+-------------------+----------+---------+-----------+---------------+
+|2026-11-29 05:15:00|2026-11-29 05:25:00|Casablanca|207      |17         |0.0821         |
+|2026-11-29 05:15:00|2026-11-29 05:25:00|Tanger    |84       |15         |0.1786         |
+|2026-11-29 05:15:00|2026-11-29 05:25:00|Marrakech |109      |21         |0.1927         |
+|2026-11-29 05:15:00|2026-11-29 05:25:00|Rabat     |115      |17         |0.1478         |
+|2026-11-29 05:10:00|2026-11-29 05:20:00|Casablanca|523      |24         |0.0459         |
+|2026-11-29 05:10:00|2026-11-29 05:20:00|Tanger    |225      |10         |0.0444         |
+|2026-11-29 05:10:00|2026-11-29 05:20:00|Marrakech |258      |29         |0.1124         |
+|2026-11-29 05:10:00|2026-11-29 05:20:00|Rabat     |309      |19         |0.0615         |
+|2026-11-29 05:05:00|2026-11-29 05:15:00|Casablanca|741      |21         |0.0283         |
+|2026-11-29 05:05:00|2026-11-29 05:15:00|Tanger    |313      |9          |0.0288         |
+|2026-11-29 05:05:00|2026-11-29 05:15:00|Marrakech |373      |16         |0.0429         |
+|2026-11-29 05:05:00|2026-11-29 05:15:00|Rabat     |422      |10         |0.0237         |
++-------------------+-------------------+----------+---------+-----------+---------------+
+
+
+==============================================================================
+courier_sessions
+==============================================================================
++----------+----------+-------------------+-------------------+-------------+-----------------+
+|courier_id|city      |session_start      |session_end        |nb_evenements|duree_session_min|
++----------+----------+-------------------+-------------------+-------------+-----------------+
+|L-TNG-09  |Tanger    |2026-11-29 02:24:21|2026-11-29 05:52:13|473          |207.9            |
+|L-CAS-20  |Casablanca|2026-11-29 02:27:29|2026-11-29 05:52:39|402          |205.2            |
+|L-RAB-04  |Rabat     |2026-11-29 02:21:23|2026-11-29 05:09:39|355          |168.3            |
+|L-CAS-26  |Casablanca|2026-11-29 02:25:07|2026-11-29 05:05:56|323          |160.8            |
+|L-MAR-09  |Marrakech |2026-11-29 02:25:03|2026-11-29 05:04:50|202          |159.8            |
+|L-CAS-27  |Casablanca|2026-11-29 02:22:54|2026-11-29 05:00:28|353          |157.6            |
+|L-RAB-09  |Rabat     |2026-11-29 03:44:17|2026-11-29 05:54:14|234          |130.0            |
+|L-CAS-03  |Casablanca|2026-11-29 03:46:26|2026-11-29 05:54:10|221          |127.7            |
+|L-RAB-10  |Rabat     |2026-11-29 02:21:49|2026-11-29 04:24:26|261          |122.6            |
+|L-MAR-15  |Marrakech |2026-11-29 02:22:52|2026-11-29 04:25:27|178          |122.6            |
+|L-CAS-21  |Casablanca|2026-11-29 02:21:07|2026-11-29 04:21:30|223          |120.4            |
+|L-RAB-08  |Rabat     |2026-11-29 03:52:22|2026-11-29 05:52:01|214          |119.7            |
++----------+----------+-------------------+-------------------+-------------+-----------------+
+
+
+==============================================================================
+checkpoints/silver_orders_clean/offsets (dernier fichier = 24)
+==============================================================================
+v1
+{"batchWatermarkMs":1795932032000,"batchTimestampMs":1795888221528,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"8"}}
+{"orders":{"2":30252,"1":30464,"0":30233}}
+Traceback (most recent call last):
+  File "/opt/project/src/part5_verify.py", line 91, in <module>
+    c = KafkaConsumer(bootstrap_servers=KAFKA_BOOTSTRAP, group_id="fastfood-pipeline", enable_auto_commit=False)
+  File "/usr/local/lib/python3.10/dist-packages/kafka/consumer/group.py", line 356, in __init__
+    self._client = KafkaClient(metrics=self._metrics, **self.config)
+  File "/usr/local/lib/python3.10/dist-packages/kafka/client_async.py", line 244, in __init__
+    self.config['api_version'] = self.check_version(timeout=check_timeout)
+  File "/usr/local/lib/python3.10/dist-packages/kafka/client_async.py", line 927, in check_version
+    raise Errors.NoBrokersAvailable()
+kafka.errors.NoBrokersAvailable: NoBrokersAvailable

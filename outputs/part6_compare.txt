@@ -1,0 +1,6 @@
+
+==============================================================================
+Comparaison des degres (sous-ensemble Rabat)
+==============================================================================
+{'sommets_graphframes': 18529, 'sommets_graphx': 18529, 'sommets_communs': 18529, 'ecarts_degree': 0, 'ecarts_in': 0, 'ecarts_out': 0, 'somme_degres_gf': 66442, 'somme_degres_gx': 66442}
+Figures ecrites dans /opt/project/report/figures

@@ -1,0 +1,61 @@
+
+==============================================================================
+Gold Delta - lake/gold/kpi_city_10min (relecture batch)
+==============================================================================
++------------+----------+----+------------+----------+------+-------------+
+|window_start|window_end|city|nb_commandes|nb_livrees|ca_mad|nb_evenements|
++------------+----------+----+------------+----------+------+-------------+
++------------+----------+----+------------+----------+------+-------------+
+
+
+==============================================================================
+DESCRIBE HISTORY (table Delta Gold)
+==============================================================================
++-------+-------------------+----------------+------------------------------------------------------------+------------------------------------------------------------+
+|version|          timestamp|       operation|                                         operationParameters|                                            operationMetrics|
++-------+-------------------+----------------+------------------------------------------------------------+------------------------------------------------------------+
+|      1|2026-11-28 14:44:47|STREAMING UPDATE|{outputMode -> Append, queryId -> f61149ba-d697-42ae-8416...|{numRemovedFiles -> 0, numOutputRows -> 0, numOutputBytes...|
+|      0|2026-11-28 14:41:36|STREAMING UPDATE|{outputMode -> Append, queryId -> f61149ba-d697-42ae-8416...|{numRemovedFiles -> 0, numOutputRows -> 0, numOutputBytes...|
++-------+-------------------+----------------+------------------------------------------------------------+------------------------------------------------------------+
+
+
+==============================================================================
+Silver - lake/silver/orders_clean
+==============================================================================
+lignes=19614 distinct(order_id,status)=19614 doublons=0
++----------+-----+
+|      city|count|
++----------+-----+
+|Casablanca| 7735|
+| Marrakech| 4147|
+|     Rabat| 4338|
+|    Tanger| 3394|
++----------+-----+
+
+
+==============================================================================
+cancel_rate_sliding
+==============================================================================
++------------+----------+----+---------+-----------+---------------+
+|window_start|window_end|city|nb_creees|nb_annulees|taux_annulation|
++------------+----------+----+---------+-----------+---------------+
++------------+----------+----+---------+-----------+---------------+
+
+
+==============================================================================
+courier_sessions
+==============================================================================
++----------+----+-------------+-----------+-------------+-----------------+
+|courier_id|city|session_start|session_end|nb_evenements|duree_session_min|
++----------+----+-------------+-----------+-------------+-----------------+
++----------+----+-------------+-----------+-------------+-----------------+
+
+
+==============================================================================
+checkpoints/silver_orders_clean/offsets (dernier fichier = 4)
+==============================================================================
+v1
+{"batchWatermarkMs":1795874974000,"batchTimestampMs":1795877180973,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"8"}}
+{"orders":{"2":8327,"1":8402,"0":8262}}
+Kafka log-end-offsets : {'0': 19412, '1': 19649, '2': 19602}
+Groupe fastfood-pipeline : {'0': 6614, '1': 6720, '2': 6659}

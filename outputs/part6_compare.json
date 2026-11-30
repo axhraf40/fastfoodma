@@ -1,0 +1,253 @@
+{
+  "comparaison": {
+    "sommets_graphframes": 18529,
+    "sommets_graphx": 18529,
+    "sommets_communs": 18529,
+    "ecarts_degree": 0,
+    "ecarts_in": 0,
+    "ecarts_out": 0,
+    "somme_degres_gf": 66442,
+    "somme_degres_gx": 66442
+  },
+  "comparaison_top10": [
+    {
+      "id": "restaurant:R-081",
+      "deg_gf": 1873,
+      "in_gf": 1873,
+      "out_gf": 0,
+      "deg_gx": 1873,
+      "in_gx": 1873,
+      "out_gx": 0
+    },
+    {
+      "id": "restaurant:R-082",
+      "deg_gf": 1120,
+      "in_gf": 1120,
+      "out_gf": 0,
+      "deg_gx": 1120,
+      "in_gx": 1120,
+      "out_gx": 0
+    },
+    {
+      "id": "restaurant:R-083",
+      "deg_gf": 753,
+      "in_gf": 753,
+      "out_gf": 0,
+      "deg_gx": 753,
+      "in_gx": 753,
+      "out_gx": 0
+    },
+    {
+      "id": "courier:L-RAB-17",
+      "deg_gf": 598,
+      "in_gf": 598,
+      "out_gf": 0,
+      "deg_gx": 598,
+      "in_gx": 598,
+      "out_gx": 0
+    },
+    {
+      "id": "courier:L-RAB-16",
+      "deg_gf": 592,
+      "in_gf": 592,
+      "out_gf": 0,
+      "deg_gx": 592,
+      "in_gx": 592,
+      "out_gx": 0
+    },
+    {
+      "id": "courier:L-RAB-11",
+      "deg_gf": 590,
+      "in_gf": 590,
+      "out_gf": 0,
+      "deg_gx": 590,
+      "in_gx": 590,
+      "out_gx": 0
+    },
+    {
+      "id": "courier:L-RAB-06",
+      "deg_gf": 588,
+      "in_gf": 588,
+      "out_gf": 0,
+      "deg_gx": 588,
+      "in_gx": 588,
+      "out_gx": 0
+    },
+    {
+      "id": "courier:L-RAB-02",
+      "deg_gf": 584,
+      "in_gf": 584,
+      "out_gf": 0,
+      "deg_gx": 584,
+      "in_gx": 584,
+      "out_gx": 0
+    },
+    {
+      "id": "courier:L-RAB-05",
+      "deg_gf": 580,
+      "in_gf": 580,
+      "out_gf": 0,
+      "deg_gx": 580,
+      "in_gx": 580,
+      "out_gx": 0
+    },
+    {
+      "id": "restaurant:R-084",
+      "deg_gf": 578,
+      "in_gf": 578,
+      "out_gf": 0,
+      "deg_gx": 578,
+      "in_gx": 578,
+      "out_gx": 0
+    }
+  ],
+  "timings_graphx": {
+    "graphx_build_graph": 34.686115819,
+    "graphx_degrees_full": 11.971182096,
+    "graphx_connected_components": 21.78538018,
+    "graphx_pagerank": 7.396637533,
+    "graphx_degrees_subset_rabat": 9.457555837
+  },
+  "timings_graphframes": {
+    "gf_build_graph": 3.243,
+    "gf_degrees_full": 22.951,
+    "gf_motif_client_commande_restaurant": 9.802,
+    "gf_motif_commande_livreur": 5.659,
+    "gf_degrees_subset_rabat": 67.299,
+    "gf_exports_parquet": 1135.627
+  },
+  "pagerank_top_par_type": {
+    "restaurant": [
+      {
+        "id": "restaurant:R-001",
+        "city": "Casablanca",
+        "pagerank": 870.167
+      },
+      {
+        "id": "restaurant:R-081",
+        "city": "Rabat",
+        "pagerank": 583.614
+      },
+      {
+        "id": "restaurant:R-126",
+        "city": "Marrakech",
+        "pagerank": 548.921
+      },
+      {
+        "id": "restaurant:R-166",
+        "city": "Tanger",
+        "pagerank": 495.705
+      },
+      {
+        "id": "restaurant:R-002",
+        "city": "Casablanca",
+        "pagerank": 468.534
+      }
+    ],
+    "courier": [
+      {
+        "id": "courier:L-MAR-03",
+        "city": "Marrakech",
+        "pagerank": 703.605
+      },
+      {
+        "id": "courier:L-CAS-23",
+        "city": "Casablanca",
+        "pagerank": 177.787
+      },
+      {
+        "id": "courier:L-CAS-18",
+        "city": "Casablanca",
+        "pagerank": 177.394
+      },
+      {
+        "id": "courier:L-CAS-22",
+        "city": "Casablanca",
+        "pagerank": 173.123
+      },
+      {
+        "id": "courier:L-CAS-29",
+        "city": "Casablanca",
+        "pagerank": 172.004
+      }
+    ],
+    "customer": [
+      {
+        "id": "customer:C-16383",
+        "city": "Rabat",
+        "pagerank": 0.491
+      },
+      {
+        "id": "customer:C-12448",
+        "city": "Tanger",
+        "pagerank": 0.491
+      },
+      {
+        "id": "customer:C-09739",
+        "city": "Rabat",
+        "pagerank": 0.491
+      },
+      {
+        "id": "customer:C-19750",
+        "city": "Rabat",
+        "pagerank": 0.491
+      },
+      {
+        "id": "customer:C-11507",
+        "city": "Rabat",
+        "pagerank": 0.491
+      }
+    ],
+    "order": [
+      {
+        "id": "order:ORD-0000130",
+        "city": "Marrakech",
+        "pagerank": 0.909
+      },
+      {
+        "id": "order:ORD-0012709",
+        "city": "Casablanca",
+        "pagerank": 0.909
+      },
+      {
+        "id": "order:ORD-8758957",
+        "city": "Tanger",
+        "pagerank": 0.909
+      },
+      {
+        "id": "order:ORD-8783534",
+        "city": "Rabat",
+        "pagerank": 0.909
+      },
+      {
+        "id": "order:ORD-8775921",
+        "city": "Casablanca",
+        "pagerank": 0.909
+      }
+    ]
+  },
+  "composantes": {
+    "nombre": 1,
+    "plus_grandes": [
+      71047
+    ]
+  },
+  "composantes_par_ville": [
+    {
+      "city": "Casablanca",
+      "composantes_contenant_des_restaurants": 1
+    },
+    {
+      "city": "Marrakech",
+      "composantes_contenant_des_restaurants": 1
+    },
+    {
+      "city": "Rabat",
+      "composantes_contenant_des_restaurants": 1
+    },
+    {
+      "city": "Tanger",
+      "composantes_contenant_des_restaurants": 1
+    }
+  ]
+}

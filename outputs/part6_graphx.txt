@@ -1,0 +1,72 @@
+Spark context Web UI available at http://jupyter:4040
+Spark context available as 'sc' (master = spark://spark-master:7077, app id = app-20261128191033-0019).
+Spark session available as 'spark'.
+[TIMER] graphx_build_graph: 34.686 s
+Sommets : 71047  Aretes : 148747
+[TIMER] graphx_degrees_full: 11.971 s
+Top 5 sommets par degre (GraphX) :
++-----+------+--------+---------+----------------+----------+----------+
+|vid  |degree|inDegree|outDegree|id              |type      |city      |
++-----+------+--------+---------+----------------+----------+----------+
+|35657|2792  |2792    |0        |restaurant:R-001|restaurant|Casablanca|
+|35698|2584  |2584    |0        |courier:L-MAR-03|courier   |Marrakech |
+|71397|1873  |1873    |0        |restaurant:R-081|restaurant|Rabat     |
+|35761|1748  |1748    |0        |restaurant:R-126|restaurant|Marrakech |
+|35650|1574  |1574    |0        |restaurant:R-166|restaurant|Tanger    |
++-----+------+--------+---------+----------------+----------+----------+
+only showing top 5 rows
+
+[TIMER] graphx_connected_components: 21.785 s
+Nombre de composantes connexes : 1
++---------+-----+
+|component|count|
++---------+-----+
+|0        |71047|
++---------+-----+
+
+[TIMER] graphx_pagerank: 7.397 s
+Top 10 PageRank :
++-----+------------------+----------------+----------+----------+
+|vid  |pagerank          |id              |type      |city      |
++-----+------------------+----------------+----------+----------+
+|35657|870.1670539088733 |restaurant:R-001|restaurant|Casablanca|
+|35698|703.604537610273  |courier:L-MAR-03|courier   |Marrakech |
+|71397|583.6136604078662 |restaurant:R-081|restaurant|Rabat     |
+|35761|548.921204880311  |restaurant:R-126|restaurant|Marrakech |
+|35650|495.70549808862233|restaurant:R-166|restaurant|Tanger    |
+|71676|468.53428993067865|restaurant:R-002|restaurant|Casablanca|
+|35562|362.90948866562417|restaurant:R-003|restaurant|Casablanca|
+|71724|346.7252024909803 |restaurant:R-082|restaurant|Rabat     |
+|71748|314.82414829229543|restaurant:R-127|restaurant|Marrakech |
+|35131|291.47110003144707|restaurant:R-167|restaurant|Tanger    |
++-----+------------------+----------------+----------+----------+
+only showing top 10 rows
+
+Top 5 PageRank par type :
++-----+-------------------+-----------------+----------+----------+---+
+|vid  |pagerank           |id               |type      |city      |rk |
++-----+-------------------+-----------------+----------+----------+---+
+|35698|703.604537610273   |courier:L-MAR-03 |courier   |Marrakech |1  |
+|35801|177.78705178640757 |courier:L-CAS-23 |courier   |Casablanca|2  |
+|9    |177.39402056306773 |courier:L-CAS-18 |courier   |Casablanca|3  |
+|35797|173.12289285072387 |courier:L-CAS-22 |courier   |Casablanca|4  |
+|35805|172.0037768369438  |courier:L-CAS-29 |courier   |Casablanca|5  |
+|39333|0.49144230017984875|customer:C-07418 |customer  |Marrakech |1  |
+|7041 |0.49144230017984875|customer:C-15467 |customer  |Casablanca|2  |
+|3877 |0.49144230017984875|customer:C-08648 |customer  |Casablanca|3  |
+|7889 |0.49144230017984875|customer:C-17194 |customer  |Tanger    |4  |
+|40921|0.49144230017984875|customer:C-10888 |customer  |Casablanca|5  |
+|26673|0.90916825533272   |order:ORD-8760223|order     |Casablanca|1  |
+|69069|0.90916825533272   |order:ORD-8780263|order     |Casablanca|2  |
+|46077|0.90916825533272   |order:ORD-0001831|order     |Casablanca|3  |
+|48389|0.90916825533272   |order:ORD-0006392|order     |Tanger    |4  |
+|27765|0.90916825533272   |order:ORD-8768728|order     |Casablanca|5  |
+|35657|870.1670539088733  |restaurant:R-001 |restaurant|Casablanca|1  |
+|71397|583.6136604078662  |restaurant:R-081 |restaurant|Rabat     |2  |
+|35761|548.921204880311   |restaurant:R-126 |restaurant|Marrakech |3  |
+|35650|495.70549808862233 |restaurant:R-166 |restaurant|Tanger    |4  |
+|71676|468.53428993067865 |restaurant:R-002 |restaurant|Casablanca|5  |
++-----+-------------------+-----------------+----------+----------+---+
+
+[TIMER] graphx_degrees_subset_rabat: 9.458 s
+Mesures GraphX : graphx_build_graph=34.686, graphx_degrees_full=11.971, graphx_connected_components=21.785, graphx_pagerank=7.397, graphx_degrees_subset_rabat=9.458

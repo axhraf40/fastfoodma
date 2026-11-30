@@ -1,0 +1,5 @@
+
+GROUP             TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+fastfood-pipeline orders          0          6614            19652           13038           -               -               -
+fastfood-pipeline orders          1          6720            19892           13172           -               -               -
+fastfood-pipeline orders          2          6659            19868           13209           -               -               -

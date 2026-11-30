@@ -1,0 +1,5 @@
+
+GROUP             TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+fastfood-pipeline orders          0          30233           30233           0               -               -               -
+fastfood-pipeline orders          1          30464           30464           0               -               -               -
+fastfood-pipeline orders          2          30252           30252           0               -               -               -

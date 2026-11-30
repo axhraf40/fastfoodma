@@ -1,0 +1,20 @@
+[listener] query demarree : p5_silver_orders_clean id=9184425d-4f52-41b1-aa65-6b8efd9b005c runId=50b16aba-fd7f-4a2c-b0f9-57265a4c074d
+[listener] query demarree : p5_gold_kpi_city_10min id=f61149ba-d697-42ae-8416-a090e6926e91 runId=3520cdd9-b621-410c-ae04-4128d59c4ba1
+[listener] query demarree : p5_sliding_cancel_rate id=537d3a0b-12b2-4807-aace-53f769a709c2 runId=54d22ecc-cae5-45e0-bd69-50bdcd57bc57
+[listener] query demarree : p5_courier_sessions id=f56ca08d-c582-46b5-b752-3a40ce3adddc runId=1eaade74-5e44-43cb-89fa-fb93eb615f63
+
+==============================================================================
+Partie 5 [run2] : 4 requetes, arret dans 900s
+==============================================================================
+[silver] batch=4 rows=4998 start={'orders': {'2': 6659, '1': 6720, '0': 6614}} end={'orders': {'2': 8327, '1': 8402, '0': 8262}} wm=2026-11-28T14:09:34.000Z
+[silver] batch=5 rows=9998 start={'orders': {'2': 8327, '1': 8402, '0': 8262}} end={'orders': {'2': 11686, '1': 11745, '0': 11558}} wm=2026-11-28T14:13:58.000Z
+[listener] query terminee : id=f56ca08d-c582-46b5-b752-3a40ce3adddc
+[silver] batch=6 rows=9999 start={'orders': {'2': 11686, '1': 11745, '0': 11558}} end={'orders': {'2': 15045, '1': 15080, '0': 14863}} wm=2026-11-28T14:22:56.000Z
+[listener] query terminee : id=f61149ba-d697-42ae-8416-a090e6926e91
+[silver] batch=7 rows=9998 start={'orders': {'2': 15045, '1': 15080, '0': 14863}} end={'orders': {'2': 18399, '1': 18425, '0': 18162}} wm=2026-11-28T14:48:09.000Z
+[silver] batch=8 rows=9999 start={'orders': {'2': 18399, '1': 18425, '0': 18162}} end={'orders': {'2': 21732, '1': 21761, '0': 21492}} wm=2026-11-29T02:11:32.000Z
+[silver] batch=9 rows=5298 start={'orders': {'2': 21732, '1': 21761, '0': 21492}} end={'orders': {'2': 23490, '1': 23530, '0': 23263}} wm=2026-11-29T02:57:17.000Z
+[silver] batch=10 rows=969 start={'orders': {'2': 23490, '1': 23530, '0': 23263}} end={'orders': {'2': 23783, '1': 23884, '0': 23585}} wm=2026-11-29T03:37:35.000Z
+[listener] query terminee : id=537d3a0b-12b2-4807-aace-53f769a709c2
+Partie 5 [run2] arretee proprement
+[listener] query terminee : id=9184425d-4f52-41b1-aa65-6b8efd9b005c

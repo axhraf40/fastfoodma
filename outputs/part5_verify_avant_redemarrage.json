@@ -1,0 +1,79 @@
+{
+  "tag": "avant_redemarrage",
+  "gold_rows": 0,
+  "gold_sample": [],
+  "gold_by_city": [],
+  "delta_history": [
+    {
+      "version": "1",
+      "timestamp": "2026-11-28 14:44:47",
+      "operation": "STREAMING UPDATE",
+      "operationParameters": "{'epochId': '1', 'outputMode': 'Append', 'queryId': 'f61149ba-d697-42ae-8416-a090e6926e91'}",
+      "operationMetrics": "{'numOutputRows': '0', 'numRemovedFiles': '0', 'numAddedFiles': '0', 'numOutputBytes': '843'}"
+    },
+    {
+      "version": "0",
+      "timestamp": "2026-11-28 14:41:36",
+      "operation": "STREAMING UPDATE",
+      "operationParameters": "{'epochId': '0', 'outputMode': 'Append', 'queryId': 'f61149ba-d697-42ae-8416-a090e6926e91'}",
+      "operationMetrics": "{'numOutputRows': '0', 'numRemovedFiles': '0', 'numAddedFiles': '0', 'numOutputBytes': '843'}"
+    }
+  ],
+  "silver_rows": 19614,
+  "silver_distinct_order_status": 19614,
+  "silver_duplicates": 0,
+  "silver_by_city": [
+    {
+      "city": "Casablanca",
+      "count": 7735
+    },
+    {
+      "city": "Marrakech",
+      "count": 4147
+    },
+    {
+      "city": "Rabat",
+      "count": 4338
+    },
+    {
+      "city": "Tanger",
+      "count": 3394
+    }
+  ],
+  "cancel_rate_sliding_rows": 0,
+  "cancel_rate_sliding_sample": [],
+  "courier_sessions_rows": 0,
+  "courier_sessions_sample": [],
+  "checkpoint_offsets_files": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "checkpoint_commits_files": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "checkpoint_last_offset_file": "v1\n{\"batchWatermarkMs\":1795874974000,\"batchTimestampMs\":1795877180973,\"conf\":{\"spark.sql.streaming.stateStore.providerClass\":\"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider\",\"spark.sql.streaming.join.stateFormatVersion\":\"2\",\"spark.sql.streaming.stateStore.compression.codec\":\"lz4\",\"spark.sql.streaming.stateStore.rocksdb.formatVersion\":\"5\",\"spark.sql.streaming.statefulOperator.useStrictDistribution\":\"true\",\"spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion\":\"2\",\"spark.sql.streaming.multipleWatermarkPolicy\":\"min\",\"spark.sql.streaming.aggregation.stateFormatVersion\":\"2\",\"spark.sql.shuffle.partitions\":\"8\"}}\n{\"orders\":{\"2\":8327,\"1\":8402,\"0\":8262}}",
+  "checkpoint_source_offsets": {
+    "orders": {
+      "2": 8327,
+      "1": 8402,
+      "0": 8262
+    }
+  },
+  "kafka_log_end_offsets": {
+    "0": 19412,
+    "1": 19649,
+    "2": 19602
+  },
+  "kafka_group_committed": {
+    "0": 6614,
+    "1": 6720,
+    "2": 6659
+  },
+  "kafka_total_messages": 58663
+}

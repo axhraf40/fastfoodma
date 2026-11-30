@@ -1,0 +1,18 @@
+[listener] query demarree : p5_silver_orders_clean id=9184425d-4f52-41b1-aa65-6b8efd9b005c runId=2c403fc0-a88d-481e-8b82-9ef0e47eaf1e
+[listener] query demarree : p5_gold_kpi_city_10min id=f61149ba-d697-42ae-8416-a090e6926e91 runId=05f31b2c-785c-49be-a6bc-864be5c3a877
+[listener] query demarree : p5_sliding_cancel_rate id=537d3a0b-12b2-4807-aace-53f769a709c2 runId=c647b3c2-e2db-4933-960a-c7f637809df2
+[listener] query demarree : p5_courier_sessions id=f56ca08d-c582-46b5-b752-3a40ce3adddc runId=c72169c5-1f91-4c46-9ea7-229ffec55850
+
+==============================================================================
+Partie 5 [run3] : 4 requetes, arret dans 480s
+==============================================================================
+[silver] batch=11 rows=496 start={'orders': {'2': 23783, '1': 23884, '0': 23585}} end={'orders': {'2': 23952, '1': 24063, '0': 23733}} wm=2026-11-29T03:42:29.000Z
+[silver] batch=12 rows=5216 start={'orders': {'2': 23952, '1': 24063, '0': 23733}} end={'orders': {'2': 25618, '1': 25880, '0': 25466}} wm=2026-11-29T03:44:41.000Z
+[silver] batch=13 rows=1252 start={'orders': {'2': 25618, '1': 25880, '0': 25466}} end={'orders': {'2': 26031, '1': 26291, '0': 25894}} wm=2026-11-29T04:20:20.000Z
+[silver] batch=14 rows=2112 start={'orders': {'2': 26031, '1': 26291, '0': 25894}} end={'orders': {'2': 26704, '1': 27023, '0': 26601}} wm=2026-11-29T04:26:08.000Z
+[silver] batch=15 rows=1098 start={'orders': {'2': 26704, '1': 27023, '0': 26601}} end={'orders': {'2': 27050, '1': 27381, '0': 26995}} wm=2026-11-29T04:37:09.000Z
+[listener] query terminee : id=9184425d-4f52-41b1-aa65-6b8efd9b005c
+[listener] query terminee : id=f56ca08d-c582-46b5-b752-3a40ce3adddc
+[listener] query terminee : id=537d3a0b-12b2-4807-aace-53f769a709c2
+[listener] query terminee : id=f61149ba-d697-42ae-8416-a090e6926e91
+Partie 5 [run3] arretee proprement

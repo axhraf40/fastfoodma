@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/opt/project/src/part5_pipeline.py", line 57, in <module>
+    spark.streams.addListener(OffsetCommitter())
+  File "/opt/project/src/part5_pipeline.py", line 36, in __init__
+    self.consumer = KafkaConsumer(bootstrap_servers=KAFKA_BOOTSTRAP, group_id=GROUP_ID,
+  File "/usr/local/lib/python3.10/dist-packages/kafka/consumer/group.py", line 356, in __init__
+    self._client = KafkaClient(metrics=self._metrics, **self.config)
+  File "/usr/local/lib/python3.10/dist-packages/kafka/client_async.py", line 244, in __init__
+    self.config['api_version'] = self.check_version(timeout=check_timeout)
+  File "/usr/local/lib/python3.10/dist-packages/kafka/client_async.py", line 927, in check_version
+    raise Errors.NoBrokersAvailable()
+kafka.errors.NoBrokersAvailable: NoBrokersAvailable
