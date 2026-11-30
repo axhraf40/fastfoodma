@@ -19,6 +19,24 @@ Avant de commencer, arrêtez les autres conteneurs gourmands (Airflow, Airbyte..
 docker ps --format "{{.Names}}"
 ```
 
+### Environnement Python côté hôte (facultatif)
+
+Spark, PySpark et tous les jars sont dans l'image Docker. Sur Windows, un environnement virtuel suffit pour lancer le producteur depuis l'hôte et régénérer le rapport :
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.\.venv\Scripts\pip install -r requirements.txt
+```
+
+Producteur depuis l'hôte (Kafka est publié sur `localhost:29092`) :
+
+```powershell
+.\.venv\Scripts\python producer\producer.py --mode kafka --rate 20 --bootstrap localhost:29092
+```
+
 ## 2. Construire et démarrer la pile
 
 Depuis le dossier du projet :

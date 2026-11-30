@@ -1,0 +1,19 @@
+# Dependances Python cote hote (Windows), en dehors des conteneurs.
+# Le traitement Spark tourne dans l'image fastfood-spark:3.5.3 (voir docker/spark/Dockerfile),
+# qui contient deja PySpark 3.5.3, les jars Kafka/S3A/Delta/GraphFrames et ces memes paquets.
+#
+#   python -m venv .venv
+#   .venv\Scripts\pip install -r requirements.txt
+
+# producteur en mode Kafka depuis l'hote : --bootstrap localhost:29092
+kafka-python==2.0.2
+
+# generation du rapport Word (report/build_docx.py) et rendu des pages PDF
+pillow==11.1.0
+pypdfium2==4.30.0
+
+# relecture des sorties et figures hors conteneur
+pandas==2.2.3
+pyarrow==17.0.0
+matplotlib==3.9.2
+networkx==3.3

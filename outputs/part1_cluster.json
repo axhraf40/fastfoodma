@@ -2,12 +2,12 @@
   "spark_version": "3.5.3",
   "master": "spark://spark-master:7077",
   "app_name": "FastFood-Part1-Cluster",
-  "application_id": "app-20261128104453-0001",
+  "application_id": "app-20261130113212-0000",
   "default_parallelism": 4,
   "executors": [
-    "172.21.0.5:34349",
-    "jupyter:41505",
-    "172.21.0.7:46081"
+    "172.21.0.5:44391",
+    "172.21.0.7:43821",
+    "jupyter:37021"
   ],
   "executor_hosts": [
     "spark-worker-1",

@@ -11,3 +11,6 @@ report/~$*
 
 # Enonce du professeur (non redistribue)
 Projet_FastFood_GraphX_GraphFrames_Sans_Professeur.pdf
+
+# environnement Python local
+.venv/
