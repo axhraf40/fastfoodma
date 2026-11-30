@@ -19,7 +19,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "outputs")
-TEMPLATE = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\achra\Videos\gym app\Rapport_GymBuddy.docx"
+TEMPLATE = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\achra\Videos\big data vendd\Rapport_Observatoire_Crues_Souss.docx"
 DEST = os.path.join(ROOT, "report", "Rapport_FastFood_BigData.docx")
 
 STUDENTS = os.environ.get("FF_STUDENTS", "BOUHMALA Achraf").split("|")
@@ -85,9 +85,11 @@ def rich(s):
     return "".join(out)
 
 
-def para(s, keep=False):
+def para(s, keep=False, line=None):
+    """line=None : corps des chapitres (15 pt exact) ; 600 (Resume/Abstract) ou 480 (introduction et conclusion generales)."""
     kn = "<w:keepNext/>" if keep else ""
-    return (f'<w:p><w:pPr>{kn}<w:spacing w:after="140" w:line="300" w:lineRule="exact"/><w:jc w:val="both"/>{RPR}</w:pPr>'
+    sp = f'w:line="{line}" w:lineRule="auto"' if line else 'w:line="300" w:lineRule="exact"'
+    return (f'<w:p><w:pPr>{kn}<w:spacing w:after="140" {sp}/><w:jc w:val="both"/>{RPR}</w:pPr>'
             f"{rich(s)}</w:p>")
 
 
@@ -103,18 +105,27 @@ def bookmark(inner):
     return f'<w:bookmarkStart w:id="{i}" w:name="_TocFF{i}"/>{inner}<w:bookmarkEnd w:id="{i}"/>'
 
 
+_AFTER_CHAPTER = [False]
+
+
 def h1(title, chapter=None, page_break=True):
     pb = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' if page_break else ""
     if chapter:
+        # page de titre du chapitre : espaceur (saut de page + 230 pt) puis titre centre ;
+        # le contenu commence a la page suivante (voir h2)
+        _AFTER_CHAPTER[0] = True
+        pb = '<w:p><w:pPr><w:pageBreakBefore/><w:spacing w:line="4600" w:lineRule="exact"/></w:pPr></w:p>'
         inner = (f'<w:r><w:rPr><w:sz w:val="48"/><w:szCs w:val="48"/><w:lang w:val="fr-FR"/></w:rPr><w:t>Chapitre {chapter}</w:t></w:r>'
                  f'<w:r><w:rPr><w:sz w:val="48"/><w:szCs w:val="48"/><w:lang w:val="fr-FR"/></w:rPr><w:br/><w:t>{escape(title)}</w:t></w:r>')
-        return (pb + '<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:spacing w:before="0" w:after="240" w:line="480" w:lineRule="auto"/>'
+        return (pb + '<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:spacing w:before="0" w:after="0" w:line="600" w:lineRule="auto"/>'
                 f'<w:jc w:val="center"/><w:rPr><w:sz w:val="48"/><w:szCs w:val="48"/><w:lang w:val="fr-FR"/></w:rPr></w:pPr>{bookmark(inner)}</w:p>')
     return pb + f'<w:p><w:pPr><w:pStyle w:val="Heading1"/>{RPR}</w:pPr>{bookmark(run(title))}</w:p>'
 
 
 def h2(title):
-    return f'<w:p><w:pPr><w:pStyle w:val="Heading2"/>{RPR}</w:pPr>{bookmark(run(title))}</w:p>'
+    pbb = "<w:pageBreakBefore/>" if _AFTER_CHAPTER[0] else ""
+    _AFTER_CHAPTER[0] = False
+    return f'<w:p><w:pPr><w:pStyle w:val="Heading2"/>{pbb}{RPR}</w:pPr>{bookmark(run(title))}</w:p>'
 
 
 def plain_title(title):
@@ -239,6 +250,14 @@ def toc(instr, title):
 
 
 PB = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
+
+
+def rpara(t):
+    return para(t, line=600)
+
+
+def gpara(t):
+    return para(t, line=480)
 BULLET_NUM = "1"
 
 
@@ -251,20 +270,20 @@ def body():
 
     # ---------------- Resume / Abstract
     a(plain_title("Résumé"))
-    a(para("FastFood.ma est une plateforme fictive de livraison de repas à Casablanca, Rabat, Marrakech et Tanger. Ce projet construit le "
+    a(rpara("FastFood.ma est une plateforme fictive de livraison de repas à Casablanca, Rabat, Marrakech et Tanger. Ce projet construit le "
            "pipeline qui suit ses commandes en continu : un générateur Python publie les changements d'état des commandes dans Kafka, "
            "Spark les traite et les range dans un Data Lake MinIO en trois couches (Bronze en JSON, Silver en Parquet, Gold en Delta Lake)."))
-    a(para(f"Sur un historique de {n(tot)} événements, nous calculons le chiffre d'affaires et le panier moyen par ville avec l'API RDD, puis avec "
+    a(rpara(f"Sur un historique de {n(tot)} événements, nous calculons le chiffre d'affaires et le panier moyen par ville avec l'API RDD, puis avec "
            "les DataFrames et le SQL, et nous lisons les plans produits par Catalyst. En flux, Spark lit 20 événements par seconde, écarte les "
            "doublons et les événements arrivés après le watermark de 10 minutes, calcule des fenêtres tumbling, glissantes et de session, et reprend "
            "après un arrêt au bon offset sans perte ni doublon. Un graphe clients, commandes, restaurants et livreurs est enfin analysé avec "
            "GraphFrames en PySpark et GraphX en Scala."))
     a(PB)
     a(plain_title("Abstract"))
-    a(para("FastFood.ma is a fictional meal delivery platform operating in Casablanca, Rabat, Marrakech and Tangier. This project builds the "
+    a(rpara("FastFood.ma is a fictional meal delivery platform operating in Casablanca, Rabat, Marrakech and Tangier. This project builds the "
            "pipeline that tracks its orders continuously: a Python generator publishes order status changes to Kafka, Spark processes them and "
            "stores them in a MinIO data lake with three layers (Bronze as JSON, Silver as Parquet, Gold as Delta Lake)."))
-    a(para(f"On a history of {tot:,} events we compute revenue and average basket per city with the RDD API, then with DataFrames and SQL, "
+    a(rpara(f"On a history of {tot:,} events we compute revenue and average basket per city with the RDD API, then with DataFrames and SQL, "
            "and we read the plans produced by Catalyst. In streaming mode Spark reads 20 events per second, drops duplicates and events that "
            "arrive after the 10 minute watermark, computes tumbling, sliding and session windows, and resumes after a stop at the right offset "
            "with no loss and no duplicate. A customer, order, restaurant and courier graph is then analysed with GraphFrames in PySpark and "
@@ -273,15 +292,16 @@ def body():
     a(toc('TOC \\o "1-2" \\h \\z \\u', "Table des matières :"))
     a(PB)
     a(toc('TOC \\h \\z \\t "Légende figure,1"', "Liste des figures :"))
+    a(PB)
     a(toc('TOC \\h \\z \\t "Légende tableau,1"', "Liste des tableaux :"))
 
     # ---------------- Introduction generale
     a(h1("Introduction générale"))
-    a(para("La direction de FastFood.ma veut suivre trois indicateurs par ville et presque en temps réel : le volume de commandes, le chiffre "
+    a(gpara("La direction de FastFood.ma veut suivre trois indicateurs par ville et presque en temps réel : le volume de commandes, le chiffre "
            "d'affaires et les retards de livraison. Avec ces chiffres, elle peut déplacer des livreurs vers les zones en tension. Les commandes "
            "arrivent sous forme d'événements JSON (CREATED, PICKED_UP, DELIVERED, CANCELLED) et le générateur imite les défauts d'un vrai flux : "
            "environ 5 % d'événements publiés jusqu'à 15 minutes en retard et environ 2 % de doublons."))
-    a(para("Le rapport suit les six parties de l'énoncé. Le chapitre 1 décrit le cluster, les chapitres 2 et 3 traitent l'historique en batch, "
+    a(gpara("Le rapport suit les six parties de l'énoncé. Le chapitre 1 décrit le cluster, les chapitres 2 et 3 traitent l'historique en batch, "
            "les chapitres 4 et 5 passent au flux Kafka et le chapitre 6 analyse le graphe des commandes. Tous les chiffres viennent des exécutions "
            "enregistrées dans le dossier `outputs/` du dépôt."))
     a(table(["Partie de l'énoncé", "Fichiers du dépôt", "Chapitre"], [
@@ -674,10 +694,10 @@ def body():
 
     # ---------------- Conclusion generale
     a(h1("Conclusion générale"))
-    a(para("Le pipeline livré suit l'énoncé de bout en bout : un cluster Spark de deux Workers, un historique analysé en RDD puis en DataFrame, "
+    a(gpara("Le pipeline livré suit l'énoncé de bout en bout : un cluster Spark de deux Workers, un historique analysé en RDD puis en DataFrame, "
            "un flux Kafka nettoyé et dédoublonné, des indicateurs par ville dans une table Delta et un graphe des commandes exploitable en PySpark "
            "et en Scala. La reprise après arrêt a été vérifiée sur un batch interrompu, rejoué avec les mêmes offsets."))
-    a(para("Plusieurs points restent à améliorer. L'état de dédoublonnage n'est jamais purgé et devrait passer à `dropDuplicatesWithinWatermark`. "
+    a(gpara("Plusieurs points restent à améliorer. L'état de dédoublonnage n'est jamais purgé et devrait passer à `dropDuplicatesWithinWatermark`. "
            "Les mesures de temps ont été prises sur un seul PC où d'autres conteneurs tournaient ; elles comparent des ordres de grandeur, pas des "
            "performances de production. Enfin, le graphe gagnerait à porter la durée réelle de livraison pour relier la centralité des livreurs aux "
            "retards."))
@@ -696,11 +716,15 @@ def build():
     first_sect_end = bodyx.index("</w:sectPr>") + len("</w:sectPr>")
     cover = bodyx[:bodyx.index("</w:p>", first_sect_end - 20) + 6] if bodyx.find("</w:p>", first_sect_end) == -1 else bodyx[:bodyx.index("</w:p>", first_sect_end) + 6]
     cover = (cover.replace("projet d'IA générative textuelle", "projet Écosystème Big Data 2")
+             .replace("mini-projet Processus décisionnel Big Data", "projet Écosystème Big Data 2")
+             .replace("Observatoire des crues de l'oued Souss : pipeline Apache Spark temps réel",
+                      "FastFood.ma : pipeline temps réel avec Spark et Kafka et analyse de graphes")
              .replace("GymBuddy AI : chatbot coach de sport et de nutrition",
                       "FastFood.ma : pipeline temps réel avec Spark et Kafka et analyse de graphes"))
     # encadrant
     if SUPERVISOR:
-        cover = cover.replace("Dr. Hasnâ CHAABI", SUPERVISOR)
+        cover = cover.replace("Dr. Hasnâ CHAABI", SUPERVISOR).replace("Pr. Boubker SBIHI", SUPERVISOR)
+        cover = re.sub(r"<w:p [^>]*>(?:(?!<w:p ).)*?Pr\. Ghizlane BOUAHOUAT.*?</w:p>", "", cover, flags=re.S)
     else:
         cover = _drop_textbox(cover, "Encadré par")
     # etudiants
@@ -709,7 +733,7 @@ def build():
         cover = cover.replace("LAMSALLEM Mohammed Nizar", STUDENTS[1])
     else:
         cover = re.sub(r"<w:p [^>]*>(?:(?!<w:p ).)*?LAMSALLEM Mohammed Nizar.*?</w:p>", "", cover, flags=re.S)
-    assert "GymBuddy" not in cover and "Hasnâ" not in cover or SUPERVISOR
+    assert all(k not in cover for k in ("GymBuddy", "Observatoire", "SBIHI", "BOUAHOUAT")), "texte du modele restant"
 
     global BULLET_NUM
     BULLET_NUM = _bullet_num(files["word/numbering.xml"].decode("utf-8"))

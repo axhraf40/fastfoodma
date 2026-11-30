@@ -11,6 +11,20 @@ try {
   foreach ($t in $doc.TablesOfContents) { $t.Update() }
   $doc.Fields.Update() | Out-Null
   foreach ($t in $doc.TablesOfContents) { $t.Update() }
+  # Mise en forme du modele : chapitres en gras dans la table des matieres (interligne 1,5),
+  # listes des figures et des tableaux en double interligne
+  $i = 0
+  foreach ($t in $doc.TablesOfContents) {
+    $i++
+    foreach ($p in $t.Range.Paragraphs) {
+      if ($i -eq 1) {
+        $p.LineSpacingRule = 1
+        if ($p.Range.Text -match '^(Chapitre \d|Introduction g|Conclusion g)') { $p.Range.Font.Bold = $true }
+      } else {
+        $p.LineSpacingRule = 2
+      }
+    }
+  }
   $doc.Save()
   $doc.ExportAsFixedFormat($pdf, 17)          # 17 = wdExportFormatPDF
   "pages : " + $doc.ComputeStatistics(2)       # 2 = wdStatisticPages
