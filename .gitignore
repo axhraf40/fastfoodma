@@ -14,3 +14,6 @@ Projet_FastFood_GraphX_GraphFrames_Sans_Professeur.pdf
 
 # environnement Python local
 .venv/
+
+# fichiers de verrouillage Word
+~$*
