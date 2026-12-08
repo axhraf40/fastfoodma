@@ -123,7 +123,7 @@ services:
               "--ServerApp.token=", "--ServerApp.root_dir=/opt/project"]
     ports:
       - "8888:8888"     # JupyterLab
-      - "4040-4045:4040-4045"   # Spark UI des applications (driver)
+      - "4050-4055:4040-4045"   # Spark UI des applications -> http://localhost:4050 (4040 pris sur le PC)
 
   spark-history:                   # relecture des DAG apres la fin des jobs
     <<: *spark-image

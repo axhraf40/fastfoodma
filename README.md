@@ -63,7 +63,7 @@ Interfaces (ports hÃ´te ; 8080/9000 Ã©taient dÃ©jÃ  pris sur la machine 
 | Service | URL |
 |---|---|
 | Spark Master UI (2 Workers) | http://localhost:8090 |
-| Spark UI de l'application en cours | http://localhost:4040 |
+| Spark UI de l'application en cours | http://localhost:4050 |
 | Spark History Server (option) | `docker compose --profile history up -d spark-history` puis http://localhost:18080 |
 | Console MinIO (minioadmin / minioadmin) | http://localhost:9101 |
 | JupyterLab | http://localhost:8888 |

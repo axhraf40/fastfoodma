@@ -64,7 +64,7 @@ Résultat attendu : `kafka` et `fastfood-minio` en *healthy*, `spark-master`, `s
 | Service | Adresse | Identifiants |
 |---|---|---|
 | Spark Master (2 Workers ALIVE) | http://localhost:8090 | - |
-| Spark UI de l'application en cours | http://localhost:4040 | - |
+| Spark UI de l'application en cours | http://localhost:4050 | - |
 | Console MinIO | http://localhost:9101 | minioadmin / minioadmin |
 | JupyterLab | http://localhost:8888 | - |
 | Spark History Server (option) | http://localhost:18080 | - |

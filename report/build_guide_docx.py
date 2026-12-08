@@ -134,7 +134,7 @@ def body():
     a(h2("3.2 Les interfaces web"))
     a(table(["Interface", "Adresse", "Ce qu'on y voit"], [
         ["Spark Master", "http://localhost:8090", "les 2 Workers et les applications"],
-        ["Spark UI", "http://localhost:4040", "DAG, stages et plans du job en cours"],
+        ["Spark UI", "http://localhost:4050", "DAG, stages et plans du job en cours"],
         ["Console MinIO", "http://localhost:9101", "le bucket lake (minioadmin / minioadmin)"],
         ["JupyterLab", "http://localhost:8888", "les fichiers du projet, un terminal, des notebooks"],
         ["History Server", "http://localhost:18080", "les jobs terminés (option --profile history)"],
