@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastFood.ma, tableau de bord</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#23233f;--deep:#1e1b4b;--muted:#5a5c7a;--bg:#eef0fa;--card:#fff;--line:#dfe2f1;--bar:#6d3fc0;--soft:#c9b8ec;--hot:#d84a38;--ok:#0b7f78;--gold:#ffb938}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(110deg,#18143f,#3a2076 60%,#7a2f68);color:#fff;padding:22px 0 0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1{font-size:26px;margin:0;font-weight:600}
+header p{margin:2px 0 16px;color:#e5def8}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;color:#e5def8;font:inherit;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+nav button:hover{background:#ffffff1f}
+nav button[aria-selected=true]{background:var(--bg);color:var(--deep);font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+main.wrap{padding-top:22px;padding-bottom:40px}
+.note{color:var(--muted);margin:0 0 16px;max-width:80ch}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:16px}
+label{font-size:14px;color:var(--muted);display:grid;gap:4px}
+select,.btn{font:inherit;padding:8px 14px;border-radius:9px;border:1px solid #b9bdd8;background:#fff;color:var(--ink)}
+.btn{cursor:pointer}.btn.main{background:var(--bar);border-color:var(--bar);color:#fff;font-weight:600}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px #1e1b4b14;grid-column:span 12;min-width:0}
+.kpis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px}
+.kpis .card{grid-column:auto}
+.kpi b{display:block;font-size:30px;line-height:1.2;color:var(--deep);font-weight:600}
+.kpi span{color:var(--muted);font-size:14px}
+h2{font-size:17px;margin:0 0 12px;color:var(--deep);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+.scroll{overflow-x:auto}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:13px}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.n+td:not(.n),.n+th:not(.n){padding-left:22px}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.hb{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:9px 12px;align-items:center;font-size:15px}
+.hb .t{display:flex;align-items:center;gap:8px;min-height:24px}
+.hb i{display:block;height:20px;min-width:2px;background:var(--bar);border-radius:0 4px 4px 0;flex:none}
+.hb i.hot{background:var(--hot)}.hb .t:hover i{filter:brightness(.85)}
+.hb em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols{display:flex;align-items:flex-end;gap:2px;height:210px;border-bottom:1px solid #b9bdd8;margin-top:22px}
+.cols div{flex:1;max-width:80px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.cols i{width:70%;background:var(--bar);border-radius:4px 4px 0 0;min-height:1px}
+.cols .open i{background:var(--soft)}
+.cols div:hover i{filter:brightness(.85)}
+.xl{display:flex;gap:2px;font-size:13px;color:var(--muted)}.xl span{flex:1;max-width:80px;text-align:center}
+.key{display:flex;gap:18px;font-size:14px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--bar)}
+.tag{padding:2px 9px;border-radius:99px;font-size:13px;background:#e3f3f1;color:#075e59}
+.tag.w{background:#fff0cd;color:#6b4700}.tag.b{background:#fbe3df;color:#97291a}
+#tip{position:fixed;pointer-events:none;background:var(--deep);color:#fff;font-size:14px;padding:6px 10px;border-radius:8px;display:none;z-index:9;max-width:280px}
+.err{background:#fbe3df;color:#97291a;padding:12px 16px;border-radius:10px}
+code{background:#e6e8f5;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+@media(min-width:900px){.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>FastFood.ma</h1>
+  <p>Suivi des commandes à Casablanca, Rabat, Marrakech et Tanger</p>
+  <nav role="tablist" id="nav"></nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<div id="tip"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const nf = (x, d = 0) => Number(x).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const mad = x => nf(x) + ' MAD';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const main = $('#main'), tip = $('#tip');
+let timer = null, tab = '';
+
+async function api(url, opt) {
+  const r = await fetch(url, opt), j = await r.json();
+  if (!r.ok) throw new Error(j.erreur || r.status);
+  return j;
+}
+const kpis = a => `<div class="kpis">${a.map(([v, l]) => `<div class="card kpi"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
+const card = (cls, title, html) => `<section class="card ${cls}"><h2>${title}</h2>${html}</section>`;
+// barres horizontales : une seule mesure, donc une seule couleur ; rouge = valeur atypique
+function hbars(rows, fmt, hot = () => false) {
+  if (!rows.length) return '<p class="note">Aucune commande pour ce filtre.</p>';
+  const max = Math.max(...rows.map(r => r.v), 1);
+  return `<div class="hb">${rows.map(r => `<span>${esc(r.k)}</span><div class="t" data-tip="${esc(r.tip || r.k + ' : ' + fmt(r.v))}"><i class="${hot(r) ? 'hot' : ''}" style="width:calc((100% - 120px)*${r.v / max})"></i><em>${fmt(r.v)}</em></div>`).join('')}</div>`;
+}
+function cols(rows, fmt) {
+  const max = Math.max(...rows.map(r => r.v), 1);
+  return `<div class="cols">${rows.map(r => `<div class="${r.open ? 'open' : ''}" data-tip="${esc(r.tip)}">${fmt(r.v)}<i style="height:${r.v / max * 84}%"></i></div>`).join('')}</div><div class="xl">${rows.map(r => `<span>${esc(r.k)}</span>`).join('')}</div>`;
+}
+const table = (head, rows) => `<div class="scroll"><table><tr>${head.map(h => `<th class="${h[1] || ''}">${h[0]}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${head[i][1] || ''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  tip.style.display = t ? 'block' : 'none';
+  if (t) {
+    tip.textContent = t.dataset.tip;
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px';
+    tip.style.top = Math.max(e.clientY - 38, 4) + 'px';
+  }
+});
+
+const F = { ville: '', categorie: '' };
+const opts = (list, cur, all) => `<option value="">${all}</option>` + list.map(o => `<option ${o === cur ? 'selected' : ''}>${o}</option>`).join('');
+async function vue() {
+  const d = await api('/api/batch?' + new URLSearchParams(F));
+  if (tab !== 'vue') return;
+  main.innerHTML = `<div class="row">
+    <label>Ville<select id="fv">${opts(['Casablanca', 'Rabat', 'Marrakech', 'Tanger'], F.ville, 'Toutes les villes')}</select></label>
+    <label>Catégorie<select id="fc">${opts(['burger', 'healthy', 'libanais', 'marocain', 'pizza', 'poulet', 'sushi', 'tacos'], F.categorie, 'Toutes les catégories')}</select></label></div>
+  ${kpis([[mad(d.ca), "de chiffre d'affaires"], [nf(d.livrees), 'commandes livrées'], [nf(d.panier, 2) + ' MAD', 'de panier moyen'], [nf(d.annulation, 1) + ' %', "d'annulations"]])}
+  <div class="grid">
+  ${card('s6', "Chiffre d'affaires par ville", hbars(d.villes.map(x => ({ k: x.nom, v: x.ca, tip: `${x.nom} : ${nf(x.livrees)} livrées, panier ${nf(x.panier, 2)} MAD` })), mad))}
+  ${card('s6', "Chiffre d'affaires par catégorie", hbars(d.categories.map(x => ({ k: x.nom, v: x.ca })), mad))}
+  ${card('s6', "Chiffre d'affaires par jour, en milliers de MAD", cols(d.jours.map(x => ({ k: x.nom.slice(8) + '/' + x.nom.slice(5, 7), v: x.ca, tip: x.nom + ' : ' + mad(x.ca) })), v => nf(v / 1000)))}
+  ${card('s6', 'Restaurants les plus demandés', table([['Restaurant'], ['Ville'], ['Catégorie'], ['Livrées', 'n']], d.restaurants.map(r => [esc(r.nom), r.ville, r.categorie, nf(r.livrees)])))}
+  </div><p class="note" style="margin-top:16px">${nf(d.evenements)} événements d'historique simulés, du 8 au 15 novembre 2026. Les doublons sont comptés, comme dans la Partie 2 du projet.</p>`;
+  $('#fv').onchange = e => { F.ville = e.target.value; run(vue); };
+  $('#fc').onchange = e => { F.categorie = e.target.value; run(vue); };
+}
+
+const VERDICT = { 'accepte': ['', 'Accepté'], 'doublon': ['w', 'Doublon retiré'], 'trop tard': ['b', 'Trop tard'] };
+const STATUT = { CREATED: 'Créée', PICKED_UP: 'Prise en charge', DELIVERED: 'Livrée', CANCELLED: 'Annulée' };
+async function live() {
+  main.innerHTML = `<p class="note">Simulation dans la mémoire du PC, avec le générateur du projet et les règles de la Partie 5. Elle n'utilise ni Kafka ni Spark. Une fenêtre de 10 minutes passe en 20 secondes.</p>
+  <div class="row"><button class="btn main" id="go"></button><button class="btn" id="rz">Remettre à zéro</button>
+  <label>Débit<select id="rate"><option value="5">5 événements/s</option><option value="20">20 événements/s</option><option value="50">50 événements/s</option></select></label></div><div id="lv"></div>`;
+  let on = false;
+  const draw = d => {
+    if (tab !== 'live') return;
+    on = d.actif;
+    $('#go').textContent = on ? 'Mettre en pause' : 'Démarrer la simulation';
+    $('#rate').value = d.debit;
+    $('#lv').innerHTML = kpis([[nf(d.recus), 'événements reçus'], [mad(d.ca), "de chiffre d'affaires"], [nf(d.doublons), 'doublons retirés'], [nf(d.tardifs), 'ignorés, arrivés trop tard']]) +
+      `<div class="grid">${card('s7', 'Commandes créées par fenêtre de 10 minutes', d.fenetres.length ? cols(d.fenetres.map(x => ({ k: x.nom, v: x.commandes, open: !x.fermee, tip: `Fenêtre de ${x.nom} : ${nf(x.commandes)} commandes, ${mad(x.ca)}` })), nf) + `<div class="key"><span><i></i>Fermée, résultat définitif</span><span><i style="background:var(--soft)"></i>Ouverte, peut encore changer</span><span>Heure simulée ${d.horloge}, watermark ${d.watermark || 'aucun'}</span></div>` : '<p class="note">Démarrez la simulation pour voir les fenêtres se remplir.</p>')}
+      ${card('s5', 'Commandes par ville', table([['Ville'], ['Créées', 'n'], ['Livrées', 'n'], ['Annulées', 'n'], ['CA (MAD)', 'n']], d.villes.map(v => [v.nom, nf(v.creees), nf(v.livrees), nf(v.annulees), nf(v.ca)])))}
+      ${card('', 'Derniers événements', d.flux.length ? table([['Heure'], ['Commande'], ['Ville'], ['État'], ['Montant', 'n'], ['Traitement']], d.flux.map(e => [e.heure, e.id, e.ville, STATUT[e.statut], nf(e.montant, 2) + ' MAD', `<span class="tag ${VERDICT[e.verdict][0]}">${VERDICT[e.verdict][1]}</span>`])) : '<p class="note">Aucun événement pour le moment.</p>')}</div>`;
+  };
+  const send = p => api('/api/live?' + new URLSearchParams(p), { method: 'POST' }).then(draw).catch(fail);
+  $('#go').onclick = () => send({ action: on ? 'stop' : 'start' });
+  $('#rz').onclick = () => send({ action: 'reset' });
+  $('#rate').onchange = e => send({ action: 'debit', debit: e.target.value });
+  draw(await api('/api/live'));
+  timer = setInterval(() => api('/api/live').then(draw).catch(fail), 1000);
+}
+
+async function fiab() {
+  const d = await api('/api/fiabilite');
+  if (tab !== 'fiab') return;
+  main.innerHTML = `<p class="note">Résultats de l'exécution Spark du 28 novembre 2026, lus dans le dossier outputs. Le pipeline a été arrêté puis relancé pendant que les commandes continuaient d'arriver.</p>
+  ${kpis([[nf(d.doublons), 'doublon dans Silver'], [nf(d.silver), 'lignes dans Silver'], [nf(d.messages), 'messages dans Kafka'], [nf(d.sessions), 'sessions de livreurs']])}
+  <div class="grid">${card('s6', 'Messages en attente dans Kafka', hbars(d.retard.map(x => ({ k: x.nom, v: x.valeur })), nf))}
+  ${card('s6', 'Table Gold par ville', table([['Ville'], ['Fenêtres', 'n'], ['Commandes', 'n'], ['CA (MAD)', 'n']], d.gold_villes.map(v => [v.city, nf(v.fenetres), nf(v.commandes), nf(v.ca_mad)])))}
+  ${card('', "Historique des versions de la table Gold (Delta Lake)", table([['Version'], ['Date'], ['Lignes ajoutées', 'n']], d.historique.map(h => [h.version, h.date, nf(h.lignes)])))}</div>`;
+}
+
+let who = 'livreurs';
+async function graphe() {
+  const d = await api('/api/graphe');
+  if (tab !== 'graphe') return;
+  const hot = r => ['L-MAR-03', 'C-00777'].includes(r.k);
+  main.innerHTML = `<p class="note">Résultats de GraphFrames et GraphX, lus dans le dossier outputs. En rouge, les deux profils à vérifier. Le générateur les a placés exprès, et une valeur élevée ne prouve pas une fraude.</p>
+  ${kpis([[nf(d.sommets), 'sommets'], [nf(d.aretes), 'arêtes'], [nf(d.composantes), 'composante connexe'], [nf(d.ecarts), `écart entre les deux outils sur ${nf(d.compares)} sommets`]])}
+  <div class="row"><label>Classement<select id="who">${[['livreurs', 'Livreurs'], ['clients', 'Clients'], ['restaurants', 'Restaurants']].map(o => `<option value="${o[0]}" ${o[0] === who ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label></div>
+  <div class="grid">${card('s6', 'Les 10 premiers, en nombre de commandes', hbars(d[who].map(x => ({ k: x.nom, v: x.valeur, tip: `${x.nom}, ${x.ville} : ${nf(x.valeur)} commandes` })), nf, hot))}
+  ${card('s6', 'Activité par ville', table([['Ville'], ['Clients', 'n'], ['Livreurs', 'n'], ['Commandes par livreur', 'n']], d.villes.map(v => [v.city, nf(v.clients), nf(v.livreurs), nf(v.commandes_par_livreur)])))}</div>`;
+  $('#who').onchange = e => { who = e.target.value; run(graphe); };
+}
+
+async function serv() {
+  const d = await api('/api/services');
+  if (tab !== 'serv') return;
+  main.innerHTML = `<p class="note">Services de la pile complète, testés à l'instant sur ce PC. Le tableau de bord fonctionne même s'ils sont tous arrêtés.</p>
+  <div class="grid">${card('s7', 'État des services', table([['Service'], ['Port', 'n'], ['État'], ['Lien']], d.map(s => [s.nom, s.port, s.actif ? '<span class="tag">Le port répond</span>' : '<span class="tag b">Arrêté</span>', s.actif && s.url ? `<a href="${s.url}" target="_blank" rel="noopener">Ouvrir</a>` : ''])) + '<p><button class="btn" id="re">Tester à nouveau</button></p>')}
+  ${card('s5', 'Démarrer la pile complète', '<p>Ces services demandent Docker Desktop. Une fois Docker ouvert, tapez dans le terminal :</p><p><code>docker compose up -d --build</code></p>')}</div>`;
+  $('#re').onclick = () => run(serv);
+}
+
+function fail(e) { clearInterval(timer); main.innerHTML = `<p class="err">Impossible de charger les données : ${esc(e.message)}. Vérifiez que la commande python interface/app.py tourne toujours, puis rechargez la page.</p>`; }
+const run = f => f().catch(fail);
+const TABS = { vue: ["Vue d'ensemble", vue], live: ['Temps réel', live], fiab: ['Fiabilité', fiab], graphe: ['Graphe', graphe], serv: ['Services', serv] };
+function open_(id) {
+  clearInterval(timer); tab = id; tip.style.display = 'none';
+  $('#nav').innerHTML = Object.entries(TABS).map(([k, v]) => `<button role="tab" aria-selected="${k === id}" data-k="${k}">${v[0]}</button>`).join('');
+  run(TABS[id][1]);
+}
+$('#nav').onclick = e => { const k = e.target.dataset.k; if (k) location.hash = k; };
+const fromHash = () => open_(TABS[location.hash.slice(1)] ? location.hash.slice(1) : 'vue');
+addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>
