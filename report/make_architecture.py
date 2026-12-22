@@ -62,6 +62,7 @@ box(ax, 6.4, 0.1, 2.2, 0.9, "CANCELLED", "annulée", "#f8d5d5")
 arrow(ax, (2.4, 1.4), (3.3, 1.4))
 arrow(ax, (5.5, 1.5), (6.4, 1.9))
 arrow(ax, (5.5, 1.2), (6.4, 0.6))
+arrow(ax, (1.3, 0.88), (6.38, 0.35))   # annulation avant la prise en charge
 ax.text(8.9, 1.25, "Chaque changement d'état\n= 1 message JSON dans Kafka\n(clé = order_id)", fontsize=9, color="#333", va="center")
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "guide_cycle_commande.png"), dpi=170); plt.close(fig)
 print("figures ecrites")

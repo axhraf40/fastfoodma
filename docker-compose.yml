@@ -20,7 +20,7 @@ services:
     container_name: kafka
     hostname: kafka
     ports:
-      - "29092:29092"
+      - "127.0.0.1:29092:29092"
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller                 # mode KRaft (sans ZooKeeper)
@@ -60,8 +60,8 @@ services:
     hostname: minio
     command: server /data --console-address ":9001"
     ports:
-      - "9100:9000"     # API S3 (9000 dans le reseau docker)
-      - "9101:9001"     # console web MinIO -> http://localhost:9101
+      - "127.0.0.1:9100:9000"     # API S3 (9000 dans le reseau docker)
+      - "127.0.0.1:9101:9001"     # console web MinIO -> http://localhost:9101
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:?copiez .env.example vers .env}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?copiez .env.example vers .env}
@@ -96,8 +96,8 @@ services:
     command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
               "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
     ports:
-      - "8090:8080"     # Spark Master UI -> http://localhost:8090
-      - "7077:7077"
+      - "127.0.0.1:8090:8080"     # Spark Master UI -> http://localhost:8090
+      - "127.0.0.1:7077:7077"
 
   spark-worker-1:
     <<: *spark-image
@@ -107,7 +107,7 @@ services:
     command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
               "--cores", "2", "--memory", "1536m", "--webui-port", "8081", "spark://spark-master:7077"]
     ports:
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
 
   spark-worker-2:
     <<: *spark-image
@@ -117,7 +117,7 @@ services:
     command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
               "--cores", "2", "--memory", "1536m", "--webui-port", "8082", "spark://spark-master:7077"]
     ports:
-      - "8082:8082"
+      - "127.0.0.1:8082:8082"
 
   jupyter:                         # driver PySpark + notebooks + producer.py
     <<: *spark-image
@@ -127,8 +127,8 @@ services:
     command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root",
               "--ServerApp.token=", "--ServerApp.root_dir=/opt/project"]
     ports:
-      - "8888:8888"     # JupyterLab
-      - "4050-4055:4040-4045"   # Spark UI des applications -> http://localhost:4050 (4040 pris sur le PC)
+      - "127.0.0.1:8888:8888"     # JupyterLab
+      - "127.0.0.1:4050-4055:4040-4045"   # Spark UI des applications -> http://localhost:4050 (4040 pris sur le PC)
 
   spark-history:                   # relecture des DAG apres la fin des jobs
     <<: *spark-image
@@ -136,10 +136,13 @@ services:
     profiles: ["history"]            # optionnel : docker compose --profile history up -d spark-history
     depends_on: [spark-master]
     environment:
+      SPARK_DAEMON_MEMORY: 384m
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?copiez .env.example vers .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?copiez .env.example vers .env}
       SPARK_HISTORY_OPTS: "-Dspark.history.fs.logDirectory=file:///tmp/spark-events"
     command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.history.HistoryServer"]
     ports:
-      - "18080:18080"
+      - "127.0.0.1:18080:18080"
 
 volumes:
   minio-data:

@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-FastFood.ma est une plateforme fictive de livraison de repas à Casablanca, Rabat, Marrakech et Tanger. Le projet calcule le nombre de commandes et le chiffre d'affaires de chaque ville par fenêtre de 10 minutes. Kafka reçoit les commandes, Spark retire les doublons et fait les calculs, et MinIO stocke les résultats. Quand on arrête Spark puis qu'on le relance, il reprend où il s'était arrêté : lors du test, il a rattrapé 42 286 messages en attente sans créer de doublon.
+FastFood.ma est une plateforme fictive de livraison de repas à Casablanca, Rabat, Marrakech et Tanger. Le projet calcule le nombre de commandes et le chiffre d'affaires de chaque ville par fenêtre de 10 minutes. Kafka reçoit les commandes, Spark retire les doublons et fait les calculs, et MinIO stocke les résultats. Quand on arrête Spark puis qu'on le relance, il reprend où il s'était arrêté : lors du test, il a rattrapé 42 286 messages en attente en quatre relances, sans créer de doublon.
 
 Le projet construit aussi un graphe des clients, commandes, restaurants et livreurs. On y retrouve un livreur de Marrakech qui a 2 584 commandes, alors que ses collègues en ont 413 en moyenne.
 
@@ -126,7 +126,7 @@ Tous ces chiffres viennent des exécutions enregistrées dans [`outputs/`](outpu
 |---|---:|
 | Juste après l'arrêt | 39 419 |
 | Pendant l'arrêt | 42 286 |
-| Après la reprise | **0** |
+| Après quatre relances | **0** |
 
 La couche Silver compte alors 89 179 lignes et aucun doublon.
 
@@ -143,7 +143,7 @@ La couche Silver compte alors 89 179 lignes et aucun doublon.
 
 ## Lancer la pile complète
 
-Il faut Docker Desktop, environ 5 Go de mémoire libre et PowerShell.
+Il faut Docker Desktop, au moins 6 Go de mémoire libre et PowerShell.
 
 **1. Créer le fichier `.env`**, puis y choisir les identifiants de MinIO :
 
@@ -175,16 +175,21 @@ docker compose run --rm minio-init 'mc alias set local http://minio:9000 $MINIO_
 docker exec jupyter spark-submit src/part1_cluster.py
 docker exec jupyter spark-submit src/part2_rdd.py
 docker exec jupyter spark-submit src/part3_sql.py
+docker exec jupyter spark-submit src/part3_bench.py
 
 # Partie 4 : le producteur et Spark tournent en parallèle
 docker exec -d jupyter python3 producer/producer.py --mode kafka --rate 20 --log outputs/producer_part4.log
 docker exec jupyter spark-submit src/part4_streaming.py --duration 1200
+docker exec jupyter pkill -f "producer.py --mode kafka"
 
 # Partie 5 : lancer, laisser le producteur seul 2 minutes, puis relancer
 docker exec -d jupyter python3 producer/producer.py --mode kafka --rate 20 --accel 5 --log outputs/producer_part5.log
 docker exec jupyter spark-submit src/part5_pipeline.py --run-seconds 900 --tag run1
+Start-Sleep -Seconds 120
 docker exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group fastfood-pipeline
 docker exec jupyter spark-submit src/part5_pipeline.py --run-seconds 600 --tag run2
+docker exec jupyter pkill -f "producer.py --mode kafka"
+docker exec jupyter spark-submit src/part5_pipeline.py --run-seconds 300 --tag run3_drain
 docker exec jupyter spark-submit src/part5_verify.py --tag apres_redemarrage
 
 # Partie 6
@@ -193,7 +198,15 @@ docker exec jupyter spark-shell --master spark://spark-master:7077 -i /opt/proje
 docker exec jupyter spark-submit src/part6_compare_viz.py
 ```
 
-[`scripts/run_all.ps1`](scripts/run_all.ps1) enchaîne toutes ces étapes en 1 h 15 environ. Le détail de chaque étape est dans [`docs/GUIDE_DEPLOIEMENT.md`](docs/GUIDE_DEPLOIEMENT.md).
+Ces commandes remplacent les fichiers de `outputs/`. Pour retrouver les résultats publiés : `git restore outputs report/figures`.
+
+[`scripts/run_all.ps1`](scripts/run_all.ps1) enchaîne toutes ces étapes en 1 h 15 environ :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1
+```
+
+Le détail de chaque étape est dans [`docs/GUIDE_DEPLOIEMENT.md`](docs/GUIDE_DEPLOIEMENT.md).
 
 | Service | Adresse |
 |---|---|
@@ -271,7 +284,7 @@ lake/
 ## Sécurité
 
 - Les identifiants de MinIO sont lus dans `.env`. Ce fichier est exclu par [`.gitignore`](.gitignore), seul [`.env.example`](.env.example) est publié.
-- L'interface web n'écoute que sur `localhost`.
+- L'interface web et les ports Docker n'écoutent que sur votre PC (`127.0.0.1`).
 - La pile Docker est prévue pour un usage local : Kafka n'est pas chiffré et JupyterLab s'ouvre sans mot de passe. Ne l'exposez pas sur Internet.
 
 ## Problèmes rencontrés
@@ -285,7 +298,7 @@ lake/
 ## Limites connues
 
 - Le générateur invente les commandes, donc les chiffres d'affaires ne décrivent pas un vrai marché.
-- La table Gold ne couvre que cinq fenêtres, de 13 h 50 à 14 h 40, à cause d'une mise en veille du PC pendant l'exécution.
+- La table Gold ne couvre que cinq fenêtres, de 13 h 50 à 14 h 40 (UTC). Après une mise en veille du PC, la requête Gold s'est arrêtée avant d'écrire les suivantes.
 - L'état du dédoublonnage n'est jamais purgé. Je pourrais passer à `dropDuplicatesWithinWatermark`.
 - L'interface web ne lit pas encore la table Gold en direct.
 

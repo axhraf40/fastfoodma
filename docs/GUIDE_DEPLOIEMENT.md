@@ -10,7 +10,7 @@ Ce guide installe la pile sur un PC Windows et lance les six parties du projet. 
 | Docker Desktop | 29.4 | au moins 6 Go de RAM disponibles pour la VM Docker |
 | Espace disque | 8 Go libres | images Spark (~2 Go), Kafka, MinIO |
 | PowerShell | 5.1 | toutes les commandes ci-dessous |
-| Python sur l'hôte (facultatif) | 3.11 | seulement pour régénérer le rapport Word |
+| Python sur l'hôte (facultatif) | 3.11 | interface web, producteur lancé depuis l'hôte et rapport Word |
 | Microsoft Word (facultatif) | 2016+ | seulement pour exporter le rapport en PDF |
 
 Avant de commencer, arrêtez les autres conteneurs gourmands (Airflow, Airbyte...). Avec moins de 5 Go libres dans la VM, le DNS interne de Docker échoue et Spark perd ses Workers.
@@ -194,7 +194,11 @@ docker exec jupyter spark-submit src/part6_compare_viz.py
 docker compose run --rm minio-init 'mc alias set local http://minio:9000 $MINIO_ROOT_USER $MINIO_ROOT_PASSWORD >/dev/null && mc ls --recursive local/lake/'
 ```
 
-Le script `scripts/run_all.ps1` enchaîne toutes ces étapes.
+Le script suivant enchaîne toutes ces étapes :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1
+```
 
 ## 5. Où trouver les résultats
 
@@ -212,10 +216,10 @@ python report/build_docx.py "chemin\vers\modele.docx"
 ```
 
 ```powershell
-.\scripts\word_finalize.ps1
+powershell -ExecutionPolicy Bypass -File scripts\word_finalize.ps1
 ```
 
-Le premier script reprend la mise en page du rapport modèle et lit les chiffres dans `outputs/`. Le second ouvre le fichier dans Word, met à jour la table des matières et exporte le PDF (Word met environ 2 minutes à ouvrir le fichier). Pour la page de garde : `$env:FF_STUDENTS="NOM1 Prénom|NOM2 Prénom"` et `$env:FF_SUPERVISOR="Dr. ..."` avant le premier script.
+Le modèle Word n'est pas fourni dans le dépôt : il faut le vôtre. Le premier script reprend sa mise en page et lit les chiffres dans `outputs/`. Le second ouvre le fichier dans Word, met à jour la table des matières et exporte le PDF (Word met environ 2 minutes à ouvrir le fichier). Pour la page de garde : `$env:FF_STUDENTS="NOM1 Prénom|NOM2 Prénom"` et `$env:FF_SUPERVISOR="Dr. ..."` avant le premier script.
 
 ## 7. Arrêter et nettoyer
 

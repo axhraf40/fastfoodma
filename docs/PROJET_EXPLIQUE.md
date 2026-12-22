@@ -18,7 +18,7 @@ flowchart LR
   SI --> GR["Partie 6 : graphe<br/>GraphFrames (Python) et GraphX (Scala)"]
 ```
 
-Une commande passe par quatre états : **CREATED** (le client commande), **PICKED_UP** (un livreur la prend), puis **DELIVERED** (livrée) ou **CANCELLED** (annulée). Chaque changement d'état est un message JSON envoyé dans Kafka.
+Une commande peut prendre quatre états : **CREATED** (le client commande), **PICKED_UP** (un livreur la prend), **DELIVERED** (livrée) ou **CANCELLED** (annulée, avant ou après la prise en charge). Chaque changement d'état est un message JSON envoyé dans Kafka.
 
 ## 3. Les outils, avec une image simple
 
@@ -60,7 +60,7 @@ La preuve de fiabilité : on arrête le pipeline, le producteur continue, puis o
 
 ### Partie 6 : analyser le graphe des commandes
 Fichiers : `src/part6_graphframes.py`, `graphx/GraphXAnalysis.scala`, `src/part6_compare_viz.py`.
-On construit un graphe : client → commande → restaurant, et commande → livreur (71 047 sommets). GraphFrames (Python) compte les liens de chaque sommet et cherche des motifs ; GraphX (Scala) calcule les composantes connexes et le PageRank. Les deux donnent les mêmes degrés sur Rabat. L'analyse retrouve les deux anomalies placées volontairement par le générateur : le livreur **L-MAR-03** (2 584 commandes, cinq fois plus que les autres) et le client **C-00777** (196 commandes). Une valeur élevée signale un cas à vérifier, pas une fraude.
+On construit un graphe : client → commande → restaurant, et commande → livreur (71 047 sommets). GraphFrames (Python) compte les liens de chaque sommet et cherche des motifs ; GraphX (Scala) calcule les composantes connexes et le PageRank. Les deux donnent les mêmes degrés sur Rabat. L'analyse retrouve les deux anomalies placées volontairement par le générateur : le livreur **L-MAR-03** (2 584 commandes, environ six fois plus que la moyenne des autres livreurs de Marrakech) et le client **C-00777** (196 commandes). Une valeur élevée signale un cas à vérifier, pas une fraude.
 
 ## 5. Questions probables en soutenance
 

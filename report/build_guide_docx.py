@@ -177,8 +177,9 @@ def body():
     a(para("Fenêtre 2, la requête Spark (ici 18 minutes) :"))
     a(cmd("docker exec jupyter spark-submit src/part4_streaming.py --duration 1080"))
     a(para("La fenêtre 2 affiche un bloc « Batch: N » toutes les 10 secondes : le flux brut, puis le comptage par ville et par "
-           "statut. Les événements arrivés plus de 10 minutes après les autres sont écartés par le watermark. Arrêtez le "
-           "générateur avec Ctrl+C dans la fenêtre 1."))
+           "statut. Les événements arrivés plus de 10 minutes après les autres sont écartés par le watermark. Arrêtez ensuite le "
+           "générateur dans la fenêtre 2 :"))
+    a(cmd('docker exec jupyter pkill -f "producer.py --mode kafka"'))
     a(figure("captures/p4_streaming_queries.png", "Spark UI : les requêtes streaming actives de la Partie 4", 15.5, (0, 0, 1400, 520)))
     a(h2("4.5 Partie 5 : pipeline, arrêt et reprise"))
     a(para("Fenêtre 1, le générateur accéléré (`--accel 5` : 10 minutes métier passent en 2 minutes) :"))
@@ -193,9 +194,10 @@ def body():
           "fastfood-pipeline  orders  2          33435           34415           980", "LAG pendant l'arrêt (démo du 1er décembre)"))
     a(para("Relancez : le premier batch repart exactement des offsets 33 194, 33 631 et 33 435 grâce au checkpoint."))
     a(cmd("docker exec jupyter spark-submit src/part5_pipeline.py --run-seconds 600 --tag run2"))
-    a(para("Arrêtez le générateur, laissez le pipeline vider le topic, puis vérifiez la table Delta, son historique et l'absence "
+    a(para("Arrêtez le générateur (première commande), laissez le pipeline vider le topic, puis vérifiez la table Delta, son historique et l'absence "
            "de doublons :"))
-    a(cmd("docker exec jupyter spark-submit src/part5_pipeline.py --run-seconds 300 --tag run3_drain\n"
+    a(cmd("docker exec jupyter pkill -f \"producer.py --mode kafka\"\n"
+          "docker exec jupyter spark-submit src/part5_pipeline.py --run-seconds 300 --tag run3_drain\n"
           "docker exec jupyter spark-submit src/part5_verify.py --tag apres_redemarrage"))
     a(h2("4.6 Partie 6 : graphes"))
     a(cmd("docker exec jupyter spark-submit src/part6_graphframes.py\n"
@@ -226,7 +228,7 @@ def body():
     ], [2900, 4900, 1271], "Organisation du bucket lake"))
     a(h2("5.2 Le dossier outputs"))
     a(para("Chaque script écrit ses chiffres dans un fichier JSON (`part2_rdd.json`, `part5_verify_apres_redemarrage.json`...) et sa "
-           "sortie console dans un fichier texte. Le rapport lit ces fichiers : `python report/build_docx.py` puis "
+           "sortie console dans un fichier texte. Le rapport lit ces fichiers : `python report/build_docx.py modele.docx` (modèle Word non fourni) puis "
            "`.\\scripts\\word_finalize.ps1` le régénèrent avec les derniers chiffres."))
     a(h2("Conclusion du chapitre"))
     a(para("Bronze, Silver, Gold et les checkpoints sont visibles dans MinIO, et chaque chiffre du rapport a son fichier de preuve."))
