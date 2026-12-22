@@ -12,7 +12,7 @@ try {
   $doc.Fields.Update() | Out-Null
   foreach ($t in $doc.TablesOfContents) { $t.Update() }
   # Mise en forme du modele : chapitres en gras dans la table des matieres (interligne 1,5),
-  # listes des figures et des tableaux en double interligne
+  # listes des figures et des tableaux aussi (en double interligne, la liste des figures creait une page vide)
   $i = 0
   foreach ($t in $doc.TablesOfContents) {
     $i++
@@ -21,7 +21,7 @@ try {
         $p.LineSpacingRule = 1
         if ($p.Range.Text -match '^(Chapitre \d|Introduction g|Conclusion g)') { $p.Range.Font.Bold = $true }
       } else {
-        $p.LineSpacingRule = 2
+        $p.LineSpacingRule = 1
       }
     }
   }

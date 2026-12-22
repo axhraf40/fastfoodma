@@ -17,3 +17,18 @@ Projet_FastFood_GraphX_GraphFrames_Sans_Professeur.pdf
 
 # fichiers de verrouillage Word
 ~$*
+
+# Secrets : seul .env.example est publie
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Copies locales des documents : les versions publiees sont dans docs/, report/ et presentation/
+/*.docx
+/*.pdf
+/*.pptx
+/GUIDE_DEPLOIEMENT.md
+/PROJET_EXPLIQUE.md
+spark-warehouse/

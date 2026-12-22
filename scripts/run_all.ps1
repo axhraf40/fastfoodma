@@ -4,7 +4,7 @@ $ErrorActionPreference = "Stop"
 function Spark($script, $log) {
   docker exec jupyter bash -c "cd /opt/project && spark-submit $script > outputs/$log 2> outputs/$($log -replace '\.\w+$','')_stderr.log"
 }
-function Mc($cmd) { docker compose run --rm minio-init "mc alias set local http://minio:9000 minioadmin minioadmin >/dev/null && $cmd" }
+function Mc($cmd) { docker compose run --rm minio-init "mc alias set local http://minio:9000 `$MINIO_ROOT_USER `$MINIO_ROOT_PASSWORD >/dev/null && $cmd" }
 
 docker compose up -d --build
 docker compose --profile history up -d spark-history

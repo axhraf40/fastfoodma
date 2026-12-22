@@ -39,7 +39,7 @@ def body():
             "simplement. Le chapitre 2 installe l'environnement, le chapitre 3 démarre les services, le chapitre 4 lance les six "
             "parties de l'énoncé une par une, le chapitre 5 montre où lire les résultats et le chapitre 6 règle les problèmes "
             "rencontrés sur ce PC."))
-    a(gpara("Toutes les commandes se tapent dans PowerShell, depuis le dossier du projet `C:\\Users\\achra\\Videos\\big data Mardi`."))
+    a(gpara("Toutes les commandes se tapent dans PowerShell, depuis le dossier du projet."))
 
     # ------------------------------------------------------------------ Ch1
     a(h1("Comprendre le projet", 1))
@@ -99,7 +99,8 @@ def body():
     a(cmd('docker stop $(docker ps -q --filter "name=airflow-docker")\ndocker stop $(docker ps -q --filter "name=airbyte")',
           "Arrêter les conteneurs qui prennent la mémoire (rien n'est supprimé)"))
     a(h2("2.2 Ouvrir le dossier du projet"))
-    a(cmd('cd "C:\\Users\\achra\\Videos\\big data Mardi"'))
+    a(cmd('git clone https://github.com/axhraf40/fastfoodma.git\ncd fastfoodma\ncopy .env.example .env'))
+    a(para("Ouvrez ensuite `.env` et choisissez les identifiants de MinIO. Ce fichier reste sur votre PC."))
     a(table(["Dossier ou fichier", "Contenu"], [
         ["docker-compose.yml", "les 8 services : Kafka, MinIO, Spark Master, 2 Workers, Jupyter, initialisations"],
         ["docker/spark/", "l'image Spark 3.5.3 et sa configuration (S3A, Delta)"],
@@ -135,7 +136,7 @@ def body():
     a(table(["Interface", "Adresse", "Ce qu'on y voit"], [
         ["Spark Master", "http://localhost:8090", "les 2 Workers et les applications"],
         ["Spark UI", "http://localhost:4050", "DAG, stages et plans du job en cours"],
-        ["Console MinIO", "http://localhost:9101", "le bucket lake (minioadmin / minioadmin)"],
+        ["Console MinIO", "http://localhost:9101", "le bucket lake (identifiants du fichier .env)"],
         ["JupyterLab", "http://localhost:8888", "les fichiers du projet, un terminal, des notebooks"],
         ["History Server", "http://localhost:18080", "les jobs terminés (option --profile history)"],
     ], [2000, 2700, 4371], "Adresses des interfaces"))
@@ -160,9 +161,9 @@ def body():
     a(h2("4.2 Préparer l'historique"))
     a(cmd("docker exec jupyter python3 producer/producer.py --mode restaurants\n"
           "docker exec jupyter python3 producer/producer.py --mode file --n 50000"))
-    a(cmd('docker compose run --rm minio-init "mc alias set local http://minio:9000 minioadmin minioadmin && '
+    a(cmd('docker compose run --rm minio-init \'mc alias set local http://minio:9000 $MINIO_ROOT_USER $MINIO_ROOT_PASSWORD && '
           'mc cp /opt/project/data/orders_history.jsonl local/lake/bronze/history/ && '
-          'mc cp /opt/project/data/restaurants.json local/lake/bronze/referentiel/"', "Copier l'historique dans la couche Bronze"))
+          'mc cp /opt/project/data/restaurants.json local/lake/bronze/referentiel/\'', "Copier l'historique dans la couche Bronze"))
     a(h2("4.3 Parties 2 et 3 : traitement batch"))
     a(cmd("docker exec jupyter spark-submit src/part2_rdd.py\ndocker exec jupyter spark-submit src/part3_sql.py"))
     a(para("La Partie 2 affiche le chiffre d'affaires et le panier moyen par ville (Casablanca : 936 862 MAD, panier de "
@@ -211,7 +212,7 @@ def body():
     a(h2("Introduction"))
     a(para("Les résultats sont à deux endroits : le lac MinIO pour les données, le dossier `outputs/` pour les preuves texte."))
     a(h2("5.1 Le contenu du lac"))
-    a(cmd('docker compose run --rm minio-init "mc alias set local http://minio:9000 minioadmin minioadmin >/dev/null && mc ls --recursive local/lake/"'))
+    a(cmd('docker compose run --rm minio-init \'mc alias set local http://minio:9000 $MINIO_ROOT_USER $MINIO_ROOT_PASSWORD >/dev/null && mc ls --recursive local/lake/\''))
     a(table(["Chemin", "Contenu", "Partie"], [
         ["bronze/history/", "historique de 50 000 événements", "2"],
         ["bronze/orders_raw/", "messages Kafka bruts en JSON", "4"],

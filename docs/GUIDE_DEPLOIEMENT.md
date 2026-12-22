@@ -42,7 +42,14 @@ Producteur depuis l'hôte (Kafka est publié sur `localhost:29092`) :
 Depuis le dossier du projet :
 
 ```powershell
-cd "C:\Users\achra\Videos\big data Mardi"
+git clone https://github.com/axhraf40/fastfoodma.git
+cd fastfoodma
+```
+
+Créez votre fichier `.env` et choisissez les identifiants de MinIO (le fichier n'est jamais envoyé sur GitHub) :
+
+```powershell
+copy .env.example .env
 ```
 
 ```powershell
@@ -65,7 +72,7 @@ Résultat attendu : `kafka` et `fastfood-minio` en *healthy*, `spark-master`, `s
 |---|---|---|
 | Spark Master (2 Workers ALIVE) | http://localhost:8090 | - |
 | Spark UI de l'application en cours | http://localhost:4050 | - |
-| Console MinIO | http://localhost:9101 | minioadmin / minioadmin |
+| Console MinIO | http://localhost:9101 | identifiants du fichier `.env` |
 | JupyterLab | http://localhost:8888 | - |
 | Spark History Server (option) | http://localhost:18080 | - |
 
@@ -98,7 +105,7 @@ docker exec jupyter python3 producer/producer.py --mode file --n 50000
 ```
 
 ```powershell
-docker compose run --rm minio-init "mc alias set local http://minio:9000 minioadmin minioadmin && mc cp /opt/project/data/orders_history.jsonl local/lake/bronze/history/ && mc cp /opt/project/data/restaurants.json local/lake/bronze/referentiel/"
+docker compose run --rm minio-init 'mc alias set local http://minio:9000 $MINIO_ROOT_USER $MINIO_ROOT_PASSWORD && mc cp /opt/project/data/orders_history.jsonl local/lake/bronze/history/ && mc cp /opt/project/data/restaurants.json local/lake/bronze/referentiel/'
 ```
 
 ### Parties 2 et 3 : batch
@@ -184,7 +191,7 @@ docker exec jupyter spark-submit src/part6_compare_viz.py
 ### Contenu du lac
 
 ```powershell
-docker compose run --rm minio-init "mc alias set local http://minio:9000 minioadmin minioadmin >/dev/null && mc ls --recursive local/lake/"
+docker compose run --rm minio-init 'mc alias set local http://minio:9000 $MINIO_ROOT_USER $MINIO_ROOT_PASSWORD >/dev/null && mc ls --recursive local/lake/'
 ```
 
 Le script `scripts/run_all.ps1` enchaîne toutes ces étapes.
@@ -201,7 +208,7 @@ Le script `scripts/run_all.ps1` enchaîne toutes ces étapes.
 ## 6. Régénérer le rapport
 
 ```powershell
-python report/build_docx.py "C:\Users\achra\Videos\gym app\Rapport_GymBuddy.docx"
+python report/build_docx.py "chemin\vers\modele.docx"
 ```
 
 ```powershell

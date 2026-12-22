@@ -19,7 +19,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "outputs")
-TEMPLATE = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\achra\Videos\big data vendd\Rapport_Observatoire_Crues_Souss.docx"
+TEMPLATE = sys.argv[1] if len(sys.argv) > 1 else "modele.docx"
 DEST = os.path.join(ROOT, "report", "Rapport_FastFood_BigData.docx")
 
 STUDENTS = os.environ.get("FF_STUDENTS", "BOUHMALA Achraf").split("|")
@@ -302,8 +302,8 @@ def body():
            "arrivent sous forme d'événements JSON (CREATED, PICKED_UP, DELIVERED, CANCELLED) et le générateur imite les défauts d'un vrai flux : "
            "environ 5 % d'événements publiés jusqu'à 15 minutes en retard et environ 2 % de doublons."))
     a(gpara("Le rapport suit les six parties de l'énoncé. Le chapitre 1 décrit le cluster, les chapitres 2 et 3 traitent l'historique en batch, "
-           "les chapitres 4 et 5 passent au flux Kafka et le chapitre 6 analyse le graphe des commandes. Tous les chiffres viennent des exécutions "
-           "enregistrées dans le dossier `outputs/` du dépôt."))
+           "les chapitres 4 et 5 passent au flux Kafka et le chapitre 6 analyse le graphe des commandes. Le chapitre 7 présente l'interface web "
+           "ajoutée pour consulter ces résultats. Les chiffres des chapitres 1 à 6 viennent des exécutions enregistrées dans le dossier `outputs/` du dépôt."))
     a(table(["Partie de l'énoncé", "Fichiers du dépôt", "Chapitre"], [
         ["1. Cluster et positionnement", "docker-compose.yml, src/part1_cluster.py", "1"],
         ["2. SparkCore (RDD)", "producer/producer.py, src/part2_rdd.py", "2"],
@@ -311,6 +311,7 @@ def body():
         ["4. Structured Streaming", "src/part4_streaming.py", "4"],
         ["5. Pipeline de production", "src/part5_pipeline.py, src/part5_verify.py", "5"],
         ["6. GraphX et GraphFrames", "src/part6_graphframes.py, graphx/GraphXAnalysis.scala", "6"],
+        ["Ajout : interface web", "interface/app.py, interface/index.html", "7"],
     ], [3000, 4871, 1200], "Correspondance entre l'énoncé, le code et ce rapport"))
 
     # ---------------- Chapitre 1
@@ -691,6 +692,41 @@ def body():
     a(h2("Conclusion du chapitre"))
     a(para("Les sommets, arêtes, classements et motifs sont exportés en Parquet sous `lake/gold/graph_analysis/`. Les deux bibliothèques "
            "s'accordent sur les degrés et désignent les mêmes entités atypiques."))
+
+    # ---------------- Chapitre 7
+    a(h1("Interface web de suivi", 7))
+    a(h2("Introduction"))
+    a(para("Ce chapitre présente l'interface web ajoutée au projet. Elle rassemble les résultats des chapitres précédents dans un tableau de bord "
+           "et montre les règles du flux en direct, sans démarrer la pile Docker."))
+    a(h2("7.1 Fonctionnement et lancement"))
+    a(para("Le serveur `interface/app.py` n'utilise que la bibliothèque standard de Python et la page `interface/index.html` dessine les graphiques "
+           "sans bibliothèque externe. Il n'écoute que sur le PC local. L'interface se lance depuis le terminal de VS Code, à la racine du projet, "
+           "puis s'ouvre à l'adresse http://localhost:8600 :"))
+    a(console("python interface/app.py"))
+    a(table(["Écran", "Contenu", "Source des données"], [
+        ["Vue d'ensemble", "CA, commandes livrées, panier moyen, annulations", "Historique recalculé en Python"],
+        ["Temps réel", "Fenêtres de 10 minutes, doublons, retards", "Simulation en mémoire"],
+        ["Fiabilité", "Retard Kafka, table Gold, versions Delta", "Résultats Spark de outputs/"],
+        ["Graphe", "Classements et activité par ville", "Résultats Spark de outputs/"],
+        ["Services", "État de Kafka, Spark, MinIO et JupyterLab", "Test des ports du PC"],
+    ], [1900, 4171, 3000], "Écrans de l'interface et origine des données"))
+    a(h2("7.2 Vue d'ensemble"))
+    a(para("Cet écran relit l'historique des 50 000 événements et applique les règles du chapitre 2. Il retrouve le même chiffre d'affaires et le même "
+           "nombre de commandes livrées par ville. Deux filtres, ville et catégorie, recalculent tous les graphiques."))
+    a(figure("captures/p7_interface_vue.png", "Interface web, écran Vue d'ensemble", 15.5))
+    a(h2("7.3 Temps réel"))
+    a(para("Cet écran est une simulation : il appelle le générateur de `producer/producer.py` et applique en mémoire le dédoublonnage sur (order_id, status), "
+           "le watermark de 10 minutes et les fenêtres tumbling de 10 minutes. Il n'utilise ni Kafka ni Spark. Le temps y est accéléré 30 fois : une fenêtre de "
+           "10 minutes passe en 20 secondes. Les fenêtres fermées par le watermark sont en violet foncé, celles qui peuvent encore changer en violet clair."))
+    a(figure("captures/p7_interface_temps_reel.png", "Interface web, écran Temps réel pendant une simulation", 15.5))
+    a(h2("7.4 Fiabilité et graphe"))
+    a(para("Ces deux écrans affichent les résultats Spark enregistrés. Le premier montre le retard Kafka revenu à zéro après la reprise et les versions de la "
+           "table Delta. Le second classe les livreurs, les clients et les restaurants, avec en rouge les deux profils atypiques du chapitre 6."))
+    a(figure("captures/p7_interface_fiabilite.png", "Interface web, écran Fiabilité", 14.5))
+    a(figure("captures/p7_interface_graphe.png", "Interface web, écran Graphe", 14.5))
+    a(h2("Conclusion du chapitre"))
+    a(para("L'interface permet de présenter le projet sur un PC sans Docker. Elle ne remplace pas le pipeline : elle ne lit pas la table Gold en direct. "
+           "La brancher sur cette table serait la prochaine étape."))
 
     # ---------------- Conclusion generale
     a(h1("Conclusion générale"))

@@ -1,5 +1,5 @@
 # FastFood.ma - pipeline temps reel Spark / Kafka / MinIO
-# Lancement : docker compose up -d --build
+# Lancement : copier .env.example vers .env, puis docker compose up -d --build
 name: fastfood
 
 x-spark-image: &spark-image
@@ -7,6 +7,8 @@ x-spark-image: &spark-image
   build: ./docker/spark
   environment:
     SPARK_DAEMON_MEMORY: 384m
+    MINIO_ROOT_USER: ${MINIO_ROOT_USER:?copiez .env.example vers .env}
+    MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?copiez .env.example vers .env}
   volumes:
     - ./:/opt/project
     - ./docker/spark/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
@@ -53,7 +55,7 @@ services:
     restart: "no"
 
   minio:
-    image: minio/minio:latest          # RELEASE.2025-09-07 (inclut le client mc)
+    image: pgsty/minio:latest          # miroir compatible MinIO (inclut le client mc)
     container_name: fastfood-minio
     hostname: minio
     command: server /data --console-address ":9001"
@@ -61,8 +63,8 @@ services:
       - "9100:9000"     # API S3 (9000 dans le reseau docker)
       - "9101:9001"     # console web MinIO -> http://localhost:9101
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?copiez .env.example vers .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?copiez .env.example vers .env}
     volumes:
       - minio-data:/data
     healthcheck:
@@ -71,15 +73,18 @@ services:
       retries: 12
 
   minio-init:                      # cree le bucket lake
-    image: minio/minio:latest          # on utilise le binaire mc de l'image serveur
+    image: pgsty/minio:latest          # on utilise le binaire mc de l'image serveur
     depends_on:
       minio: { condition: service_healthy }
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?copiez .env.example vers .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?copiez .env.example vers .env}
     volumes:
       - ./:/opt/project
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        mc alias set local http://minio:9000 minioadmin minioadmin
+        mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
         mc mb --ignore-existing local/lake
         mc ls local/
     restart: "no"
