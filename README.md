@@ -6,19 +6,51 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-FastFood.ma est une plateforme fictive de livraison de repas à Casablanca, Rabat, Marrakech et Tanger. Ce projet suit ses commandes presque en direct : Kafka reçoit les événements, Spark les nettoie et calcule les indicateurs, MinIO les garde en trois couches (Bronze, Silver, Gold). Un graphe relie ensuite clients, commandes, restaurants et livreurs pour repérer les profils atypiques.
+FastFood.ma est une plateforme fictive de livraison de repas à Casablanca, Rabat, Marrakech et Tanger. Le projet calcule le nombre de commandes et le chiffre d'affaires de chaque ville par fenêtre de 10 minutes. Kafka reçoit les commandes, Spark retire les doublons et fait les calculs, et MinIO stocke les résultats. Quand on arrête Spark puis qu'on le relance, il reprend où il s'était arrêté : lors du test, il a rattrapé 42 286 messages en attente sans créer de doublon.
 
-Projet du module Écosystème Big Data 2, EMSI, 5e année, 2026-2027. Les données sont simulées.
+Le projet construit aussi un graphe des clients, commandes, restaurants et livreurs. On y retrouve un livreur de Marrakech qui a 2 584 commandes, alors que ses collègues en ont 413 en moyenne.
 
-![Interface web, vue d'ensemble](docs/screenshots/01_interface_vue_ensemble.png)
+J'ai réalisé ce projet pour le module Écosystème Big Data 2 (EMSI, 5e année, 2026-2027). Un script Python génère toutes les données.
+
+## Captures d'écran
+
+### Interface web
+
+![Vue d'ensemble](docs/screenshots/01_interface_vue_ensemble.png)
+
+*Chiffre d'affaires par ville, par catégorie et par jour, avec les restaurants les plus demandés.*
+
+| Temps réel (simulation) | Reprise après un arrêt |
+|---|---|
+| ![Temps réel](docs/screenshots/02_interface_temps_reel.png) | ![Fiabilité](docs/screenshots/03_interface_fiabilite.png) |
+
+| Graphe | Commandes autour du livreur L-MAR-03 |
+|---|---|
+| ![Graphe](docs/screenshots/04_interface_graphe.png) | ![Motif autour de L-MAR-03](docs/screenshots/31_motif_livreur.png) |
+
+### Spark et MinIO
+
+| Spark Master, avec ses deux Workers | Les cinq requêtes de streaming de la Partie 4 |
+|---|---|
+| ![Spark Master](docs/screenshots/20_spark_master.png) | ![Requêtes de streaming](docs/screenshots/24_requetes_streaming.png) |
+
+| Étapes des calculs RDD | Bucket `lake` dans MinIO |
+|---|---|
+| ![Stages](docs/screenshots/22_spark_stages.png) | ![MinIO](docs/screenshots/21_minio_bucket.png) |
+
+<details>
+<summary>Plan de la jointure avec les restaurants (BroadcastHashJoin)</summary>
+
+![BroadcastHashJoin](docs/screenshots/23_plan_broadcast_join.png)
+
+</details>
 
 ## Sommaire
 
-- [Essayer en une minute](#essayer-en-une-minute)
+- [Captures d'écran](#captures-décran)
+- [Essayer l'interface](#essayer-linterface)
 - [Architecture](#architecture)
 - [Les six parties](#les-six-parties)
-- [Interface web](#interface-web)
-- [Captures de la pile Spark](#captures-de-la-pile-spark)
 - [Résultats](#résultats)
 - [Lancer la pile complète](#lancer-la-pile-complète)
 - [Structure du dépôt](#structure-du-dépôt)
@@ -27,9 +59,9 @@ Projet du module Écosystème Big Data 2, EMSI, 5e année, 2026-2027. Les donné
 - [Limites connues](#limites-connues)
 - [Documents](#documents)
 
-## Essayer en une minute
+## Essayer l'interface
 
-L'interface web fonctionne avec Python seul, sans Docker ni bibliothèque à installer :
+Python suffit. Il n'y a ni Docker ni bibliothèque à installer.
 
 ```bash
 git clone https://github.com/axhraf40/fastfoodma.git
@@ -37,17 +69,24 @@ cd fastfoodma
 python interface/app.py
 ```
 
-Elle s'ouvre sur http://localhost:8600. Au premier lancement, elle génère l'historique de 50 000 événements.
+L'interface s'ouvre sur http://localhost:8600. Au premier lancement, le script génère un historique de 50 000 événements.
+
+| Écran | D'où viennent les données |
+|---|---|
+| Vue d'ensemble | historique recalculé en Python, avec les règles de la Partie 2 |
+| Temps réel | simulation en mémoire avec le générateur du projet, sans Kafka ni Spark |
+| Fiabilité, Graphe | résultats Spark enregistrés dans `outputs/` |
+| Services | test des ports de la pile Docker |
 
 ## Architecture
 
 ![Architecture](docs/screenshots/10_architecture.png)
 
-Chaque commande passe par plusieurs états. Chaque changement d'état devient un message JSON dans Kafka, avec `order_id` comme clé :
+À chaque changement d'état d'une commande, le générateur envoie un message JSON dans Kafka, avec `order_id` comme clé.
 
 ![Cycle d'une commande](docs/screenshots/11_cycle_commande.png)
 
-Le générateur imite les défauts d'un vrai flux : environ 5 % d'événements en retard (jusqu'à 15 minutes) et environ 2 % de doublons.
+Environ 5 % des messages arrivent en retard, jusqu'à 15 minutes, et environ 2 % arrivent en double. Le générateur le fait exprès pour tester le pipeline.
 
 | Couche | Contenu | Format |
 |---|---|---|
@@ -66,35 +105,7 @@ Le générateur imite les défauts d'un vrai flux : environ 5 % d'événements e
 | 5. Pipeline fiable | dédoublonnage, trois types de fenêtres, reprise après un arrêt | [`part5_pipeline.py`](src/part5_pipeline.py), [`part5_verify.py`](src/part5_verify.py) |
 | 6. Graphe | degrés et motifs (GraphFrames), PageRank et composantes (GraphX) | [`part6_graphframes.py`](src/part6_graphframes.py), [`GraphXAnalysis.scala`](graphx/GraphXAnalysis.scala) |
 
-[`docs/PROJET_EXPLIQUE.md`](docs/PROJET_EXPLIQUE.md) explique tout le projet avec des mots simples.
-
-## Interface web
-
-| | |
-|---|---|
-| ![Temps réel](docs/screenshots/02_interface_temps_reel.png) **Temps réel :** fenêtres de 10 minutes, doublons retirés et retards ignorés | ![Fiabilité](docs/screenshots/03_interface_fiabilite.png) **Fiabilité :** retard Kafka avant et après la reprise, table Gold |
-| ![Graphe](docs/screenshots/04_interface_graphe.png) **Graphe :** classements, avec les profils atypiques en rouge | |
-
-| Écran | D'où viennent les données |
-|---|---|
-| Vue d'ensemble | historique recalculé en Python, avec les règles de la Partie 2 |
-| Temps réel | simulation en mémoire avec le générateur du projet, sans Kafka ni Spark |
-| Fiabilité, Graphe | résultats Spark enregistrés dans `outputs/` |
-| Services | test des ports de la pile Docker |
-
-## Captures de la pile Spark
-
-| | |
-|---|---|
-| ![Spark Master](docs/screenshots/20_spark_master.png) **Spark Master :** deux Workers actifs, quatre cœurs | ![Requêtes de streaming](docs/screenshots/24_requetes_streaming.png) **Streaming :** cinq requêtes actives en Partie 4 |
-| ![Stages](docs/screenshots/22_spark_stages.png) **Stages :** le shuffle coupe les calculs RDD en deux étapes | ![MinIO](docs/screenshots/21_minio_bucket.png) **MinIO :** le bucket `lake` |
-
-<details>
-<summary>Plan de la jointure choisi par Catalyst (BroadcastHashJoin)</summary>
-
-![BroadcastHashJoin](docs/screenshots/23_plan_broadcast_join.png)
-
-</details>
+[`docs/PROJET_EXPLIQUE.md`](docs/PROJET_EXPLIQUE.md) reprend chaque partie avec des mots simples.
 
 ## Résultats
 
@@ -117,25 +128,18 @@ Tous ces chiffres viennent des exécutions enregistrées dans [`outputs/`](outpu
 | Pendant l'arrêt | 42 286 |
 | Après la reprise | **0** |
 
-La couche Silver compte alors 89 179 lignes et **aucun doublon**.
+La couche Silver compte alors 89 179 lignes et aucun doublon.
 
-**Performances** (médiane de cinq exécutions, sur un PC partagé avec d'autres conteneurs, donc des ordres de grandeur) :
+**Performances** (médiane de cinq exécutions). D'autres conteneurs tournaient sur le PC, donc ces temps donnent un ordre de grandeur.
 
 | Calcul | Temps |
 |---|---:|
 | CA par ville : RDD / DataFrame / SQL | 2,34 s / 1,14 s / 0,66 s |
 | 400 000 lignes : UDF Python / `when().otherwise()` | 1,51 s / 0,40 s |
 
-**Graphe** : 71 047 sommets et 148 747 arêtes. GraphFrames et GraphX trouvent les mêmes degrés sur les 18 529 sommets de Rabat. Le livreur L-MAR-03 ressort avec 2 584 commandes, contre 413 en moyenne pour les autres livreurs de Marrakech. Le générateur a placé cette anomalie exprès : une valeur élevée signale un cas à vérifier, pas une fraude.
+**Graphe** : 71 047 sommets et 148 747 arêtes. GraphFrames et GraphX trouvent les mêmes degrés sur les 18 529 sommets de Rabat. Le livreur L-MAR-03 ressort avec 2 584 commandes, contre 413 en moyenne pour les autres livreurs de Marrakech. Le générateur a placé cette anomalie exprès pour tester la détection.
 
 ![Commandes par livreur et par ville](docs/screenshots/30_livreurs_par_ville.png)
-
-<details>
-<summary>Extrait du graphe autour du livreur L-MAR-03</summary>
-
-![Motif autour de L-MAR-03](docs/screenshots/31_motif_livreur.png)
-
-</details>
 
 ## Lancer la pile complète
 
@@ -280,9 +284,9 @@ lake/
 
 ## Limites connues
 
-- Les données viennent d'un générateur : elles ne disent rien d'un vrai marché.
+- Le générateur invente les commandes, donc les chiffres d'affaires ne décrivent pas un vrai marché.
 - La table Gold ne couvre que cinq fenêtres, de 13 h 50 à 14 h 40, à cause d'une mise en veille du PC pendant l'exécution.
-- L'état du dédoublonnage n'est jamais purgé. `dropDuplicatesWithinWatermark` réglerait ce point.
+- L'état du dédoublonnage n'est jamais purgé. Je pourrais passer à `dropDuplicatesWithinWatermark`.
 - L'interface web ne lit pas encore la table Gold en direct.
 
 ## Documents
